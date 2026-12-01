@@ -23,3 +23,6 @@ export const descriptions:Record<string,string>={
  L12:'Kết hợp đường ống và cổng chọn hướng.'
 };
 export const familyNames={slide:'Trượt nước',rail:'Tàu lượn',raft:'Vượt thác',ice:'Trượt băng',fall:'Rơi tự do'};
+// Dữ liệu hiển thị: màu trời theo level (không dùng trong game loop).
+export const defaultSky='#8ACEE9';
+export const skies:Record<string,string>={L08:'#6C879B'};

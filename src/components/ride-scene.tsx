@@ -2,6 +2,7 @@ import { memo,useEffect,useMemo,useRef } from 'react';
 import { Canvas,useFrame } from '@react-three/fiber/native';
 import * as THREE from 'three';
 import { sample,type Level,type State,type RideEvent } from '../../reference-engine/src/engine';
+import { skies,defaultSky } from '@/domain/levels';
 import { createPath,offset,type Path,type Vec } from '@/domain/path';
 import { advance,type Session } from '@/domain/session';
 import type { MutableRefObject } from 'react';
@@ -22,7 +23,6 @@ function Track({level,path}:{level:Level;path:Path}){
  const w=level.params.halfWidth;
  if(level.family==='rail'){
   for(const side of [-1,1]){const x=side*w*.58;add(0,level.lengthM,[[x-.09,.12],[x-.09,.23],[x+.09,.23],[x+.09,.12]],'#E9B351');}
-  for(let s=0;s<level.lengthM-0.4;s+=2.4)add(s,s+.28,[[-w*.75,.07],[w*.75,.07]],'#76503D');
  } else if(level.family==='fall'){
   for(const side of [-1,1]){const x=side*w;add(0,level.lengthM,[[x-.12,0],[x+.12,0],[x+.12,.22]],'#D9A049');}
   add(0,level.lengthM,[[-.42,.03],[.42,.03]],'#64758B');
@@ -36,6 +36,18 @@ function Track({level,path}:{level:Level;path:Path}){
  return out;
  },[level,path]);useEffect(()=>()=>pieces.forEach(p=>p.g.dispose()),[pieces]);
  return <>{pieces.map((p,i)=><mesh key={i} geometry={p.g}><meshStandardMaterial color={p.color} side={THREE.DoubleSide} roughness={.55}/></mesh>)}</>
+}
+// Một InstancedMesh cho toàn bộ tà vẹt (1 draw call thay vì ~175); hộp 1×1×1 co giãn theo w*1.5 × .1 × .28 m.
+function Sleepers({level,path}:{level:Level;path:Path}){
+ const ref=useRef<THREE.InstancedMesh>(null),w=level.params.halfWidth;
+ const at=useMemo(()=>{const out:number[]=[];for(let s=0;s<level.lengthM-.4;s+=2.4)out.push(s+.14);return out},[level]);
+ useEffect(()=>{const m=ref.current;if(!m)return;const o=new THREE.Object3D(),b=new THREE.Matrix4(),r=new THREE.Vector3(),u=new THREE.Vector3(),z=new THREE.Vector3();
+  at.forEach((s,i)=>{const f=path.at(s),p=offset(f,0,.07);
+   o.position.set(p.x,p.y,p.z);o.quaternion.setFromRotationMatrix(b.makeBasis(r.set(f.right.x,f.right.y,f.right.z),u.set(f.up.x,f.up.y,f.up.z),z.set(-f.forward.x,-f.forward.y,-f.forward.z)));
+   o.scale.set(w*1.5,.1,.28);o.updateMatrix();m.setMatrixAt(i,o.matrix);});
+  m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere();
+ },[at,path,w]);
+ return <instancedMesh key={at.length} ref={ref} args={[undefined,undefined,at.length]}><boxGeometry args={[1,1,1]}/><meshStandardMaterial color="#76503D" roughness={.55}/></instancedMesh>
 }
 function Scenery({level,path}:{level:Level;path:Path}){
  const items=useMemo(()=>Array.from({length:Math.min(44,Math.floor(level.lengthM/6))},(_,i)=>{
@@ -91,10 +103,10 @@ function Driver({level,session,read,comfort,onHud,onEvents,onLost,path}:ScenePro
  });
  return null;
 }
-export const RideScene=memo(function RideScene(props:SceneProps){const path=useMemo(()=>createPath(props.level),[props.level]);
+export const RideScene=memo(function RideScene(props:SceneProps){const path=useMemo(()=>createPath(props.level),[props.level]),sky=skies[props.level.id]??defaultSky;
  return <Canvas camera={{fov:66,near:.08,far:160}} gl={{antialias:false}} style={{flex:1}}>
-  <color attach="background" args={[props.level.id==='L08'?'#6C879B':'#8ACEE9']}/><fog attach="fog" args={[props.level.id==='L08'?'#6C879B':'#8ACEE9',45,150]}/>
+  <color attach="background" args={[sky]}/><fog attach="fog" args={[sky,45,150]}/>
   <ambientLight intensity={1.6}/><directionalLight position={[8,18,10]} intensity={2}/>
-  <Track level={props.level} path={path}/><Scenery level={props.level} path={path}/><Driver {...props} path={path}/>
+  <Track level={props.level} path={path}/>{props.level.family==='rail'&&<Sleepers level={props.level} path={path}/>}<Scenery level={props.level} path={path}/><Driver {...props} path={path}/>
  </Canvas>
 });
