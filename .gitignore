@@ -21,3 +21,7 @@ Thumbs.db
 # Expo prebuild (CNG)
 /android
 /ios
+
+# Python bytecode (tools/blender)
+__pycache__/
+*.pyc
