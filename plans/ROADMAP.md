@@ -5,7 +5,7 @@ Giả định 1 lập trình viên RN/TS có kinh nghiệm, Android trước; 6�
 |---|---|---|---|
 | P0 — Spike | 2–3 ngày | Expo dev build, R3F scene, sensor, touch, FPS baseline | 2 Android thật: đúng dấu tilt, mesh render 60s ≥30fps; lock dependencies |
 | P1 — Core | 4–6 ngày | Level schema, path mesh, fixed-step engine, slide rule, camera, failure, scripted tests | L01 có pass/fail reproducible; pause/retry sạch; không NaN/terminal kép |
-| P2 — Vertical slice | 5–7 ngày | L01 hoàn chỉnh, Router stack, calibrate, settings RHF, Zustand save, audio/FX | Cold start→ride→fail/retry→finish→unlock; 10 retries không leak/crash |
+| P2 — Vertical slice | 5–7 ngày | L01 hoàn chỉnh, Router stack, calibrate, settings RHF, TanStack Query + MMKV save, audio/FX | Cold start→ride→fail/retry→finish→unlock; 10 retries không leak/crash |
 | P3 — MVP | 5–7 ngày | L02 tunnel + L03 rail, catalog, progression, comfort, touch | 3 level có rule riêng, pass/fail trace, test 10–20 users; KPI GDD |
 | P4 — Content expansion | 8–12 ngày | L04–L12, raft/ice/fall strategies, branching, checkpoints practice, editor nội bộ tùy nguồn lực | 12 level validate, pass/fail scripts, branch geometry, checkpoint không unlock |
 | P5 — Polish/QA | 5–8 ngày | Art/audio, VI/EN, accessibility, perf matrix, iOS spike | 30fps floor, không lỗi P0/P1, full run + lifecycle matrix |

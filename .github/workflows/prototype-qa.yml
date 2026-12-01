@@ -16,6 +16,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --prefix reference-engine
+      - run: npm install # tests/progress dùng zod ở root
       - run: npm --prefix reference-engine test
       - run: ./reference-engine/node_modules/.bin/tsc -p tsconfig.core.json
       - run: node --test tests/*.test.cjs

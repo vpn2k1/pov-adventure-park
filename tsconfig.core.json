@@ -12,6 +12,7 @@
   "include": [
     "src/domain/path.ts",
     "src/domain/session.ts",
+    "src/domain/progress.ts",
     "reference-engine/src/engine.ts"
   ]
 }

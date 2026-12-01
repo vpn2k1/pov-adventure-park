@@ -7,7 +7,7 @@ cd pov-adventure-park-app
 # Nếu template SDK-specific không còn khả dụng: xem Expo docs và dùng template tương thích, kiểm tra SDK trong package.json.
 npx expo install expo-dev-client expo-gl expo-asset expo-sensors expo-audio expo-haptics expo-screen-orientation expo-keep-awake @react-native-async-storage/async-storage
 # Expo Router đã có trong template; nếu thiếu dùng official manual install.
-npm install three @react-three/fiber zustand react-hook-form zod @hookform/resolvers
+npm install three @react-three/fiber @tanstack/react-query react-native-mmkv react-native-nitro-modules react-hook-form zod @hookform/resolvers
 npm install -D @types/three prettier
 npx expo install --check
 npx expo-doctor

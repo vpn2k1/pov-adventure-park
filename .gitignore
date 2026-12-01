@@ -17,3 +17,7 @@ coverage/
 .DS_Store
 Thumbs.db
 .idea/
+
+# Expo prebuild (CNG)
+/android
+/ios

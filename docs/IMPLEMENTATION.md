@@ -5,7 +5,7 @@ Mã nguồn prototype, chưa xác minh native. Dùng Expo SDK 58 / RN 0.88 / R3F
 |---|---|---|
 | P0 | Cấu hình Expo, GL, sensor, touch, hướng dẫn setup | CI install/doctor PASS; OPEN: Android thật, sign, FPS |
 | P1 | Engine TS, 12 level, fixed timestep, procedural path + U/rail geometry, HUD, thất bại | 14/14 core tests PASS; renderer chưa test trên thiết bị |
-| P2 | Home, park, ride, pause, calibrate, settings RHF/Zod, Zustand/AsyncStorage, retry, next, cue audio/haptic, comfort | Typecheck và Android export PASS; OPEN: E2E, persistence error/retry (đã thêm notice Home, sao lưu `pov-park-v1.bak`, nút Thử lại GL; chưa chạy trên thiết bị) |
+| P2 | Home, park, ride, pause, calibrate, settings RHF/Zod, TanStack Query + MMKV (migrate AsyncStorage một lần), retry, next, cue audio/haptic, comfort | Typecheck và Android export PASS; OPEN: E2E, persistence error/retry (đã thêm notice Home, sao lưu `pov-park-v1.bak`, test logic lưu/mở khóa ở tests/progress.test.cjs, nút Thử lại GL; chưa chạy trên thiết bị) |
 | P3 | L01–L03 dùng rule riêng và chung scene | OPEN: playtest và device profiling |
 | P4 | 12 rule config có thể chọn sau unlock; rock/gate/landing events | PARTIAL: split gates là marker, chưa có geometry nhánh thật; L11 chưa lộn đứng, L10 mô phỏng dốc; không có checkpoint/editor |
 | P5 | UI theme, warning text, giảm roll, 3 cue tổng hợp, 3 sprite POV preview | OPEN: toàn bộ asset gốc, artwork, loop audio, VI/EN, device matrix |

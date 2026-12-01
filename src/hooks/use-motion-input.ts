@@ -1,7 +1,7 @@
 import { useCallback,useEffect,useRef,useState } from 'react';
-import { DeviceMotion } from 'expo-sensors';
+import { Accelerometer } from 'expo-sensors';
 import { normalizeTilt,wrapAngle } from '../../reference-engine/src/engine';
-import type { Settings } from '@/stores/game-store';
+import type { Settings } from '@/domain/progress';
 export function useMotionInput(settings:Settings,enabled:boolean){
  const raw=useRef({angle:0,time:0,valid:false});const history=useRef<{angle:number;time:number}[]>([]);const center=useRef<number|null>(null);
  const filtered=useRef(0),touch=useRef(0);
@@ -14,13 +14,12 @@ export function useMotionInput(settings:Settings,enabled:boolean){
   let live=true;let sub:{remove:()=>void}|undefined;let uiAt=0;
   reset();setStatus('loading');
   (async()=>{try{
-   if(!(await DeviceMotion.isAvailableAsync())){if(live)setStatus('unavailable');return}
-   const permission=await DeviceMotion.requestPermissionsAsync();if(!live)return;if(!permission.granted){setStatus('unavailable');return}
-   DeviceMotion.setUpdateInterval(20);
-   sub=DeviceMotion.addListener(e=>{
-    const g=e.accelerationIncludingGravity,a=e.acceleration,now=Date.now();
-    if(!g)return;
-    const x=g.x-(a?.x??0),y=g.y-(a?.y??0);
+   if(!(await Accelerometer.isAvailableAsync())){if(live)setStatus('unavailable');return}
+   const permission=await Accelerometer.requestPermissionsAsync();if(!live)return;if(!permission.granted){setStatus('unavailable');return}
+   Accelerometer.setUpdateInterval(20);
+   // Accelerometer thay DeviceMotion: nhiều máy không có gyro/rotation-vector nên isAvailable=false. Đơn vị g → m/s².
+   sub=Accelerometer.addListener(e=>{
+    const now=Date.now(),x=e.x*9.81,y=e.y*9.81;
     if(!Number.isFinite(x+y)||Math.hypot(x,y)<2){raw.current.valid=false;history.current=[];if(now-uiAt>120){uiAt=now;setStatus('flat');setStable(false)}return}
     // Sign must be validated on actual Android/iOS; invert option provides a fallback.
     const angle=Math.atan2(x,-y)*180/Math.PI;raw.current={angle,time:now,valid:true};

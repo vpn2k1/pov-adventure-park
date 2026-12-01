@@ -8,7 +8,7 @@ import { useAudioPlayer } from 'expo-audio';
 import { initialState,score,sample,type Level,type RideEvent,type Reason } from '../../reference-engine/src/engine';
 import { descriptions,nextLevel } from '@/domain/levels';
 import { newSession } from '@/domain/session';
-import { useGame,unlocked } from '@/stores/game-store';
+import { useProgress,useCompleteLevel,unlocked } from '@/stores/progress';
 import { useMotionInput } from '@/hooks/use-motion-input';
 import { RideScene } from '@/components/ride-scene';
 import { RideBoundary } from '@/components/ride-boundary';
@@ -17,7 +17,7 @@ const reasonNames:Record<Reason,string>={EJECT_SLIDE:'Văng khỏi máng',HIT_WA
 type Phase='prepare'|'countdown'|'ride'|'pause'|'impact'|'result';
 export function RideScreen({level}:{level:Level}){
  useKeepAwake();
- const settings=useGame(s=>s.settings),complete=useGame(s=>s.complete),records=useGame(s=>s.records);
+ const {settings,records,notice:saveNotice}=useProgress(),{mutate:complete}=useCompleteLevel();
  const [mode,setMode]=useState(settings.controlMode),[active,setActive]=useState(AppState.currentState==='active');
  const [phase,setPhase]=useState<Phase>('prepare'),[count,setCount]=useState(3),[hud,setHud]=useState(()=>initialState(level));
  const [notice,setNotice]=useState(''),[attempt,setAttempt]=useState(0);
@@ -46,7 +46,7 @@ export function RideScreen({level}:{level:Level}){
    if(e.type==='FAIL'||e.type==='FINISH'){
     if(terminal.current)return;terminal.current=true;
     const a=session.current.state;latest.current.touch.current=0;
-    if(e.type==='FINISH'){complete(level.id,score(a).stars,a.elapsed);playCue(win)}
+    if(e.type==='FINISH'){complete({id:level.id,stars:score(a).stars,time:a.elapsed});playCue(win)}
     else playCue(impact);
     if(settings.haptics)void Haptics.notificationAsync(e.type==='FINISH'?Haptics.NotificationFeedbackType.Success:Haptics.NotificationFeedbackType.Error).catch(()=>{});
     setHud({...a,routes:[...a.routes]});setPhase('impact');timer.current=setTimeout(()=>setPhase('result'),settings.comfort?220:600);
@@ -73,7 +73,7 @@ export function RideScreen({level}:{level:Level}){
    <Action title={phase==='pause'?'Tiếp tục':'Bắt đầu'} disabled={!active||(mode==='tilt'&&!motion.calibrated)} onPress={start}/>{phase==='pause'&&<Action title="Chơi lại từ đầu" secondary onPress={retry}/>}<Action title="Về công viên" secondary onPress={leave}/>
   </Panel></View>}
   {phase==='impact'&&<View pointerEvents="none" style={[s.overlay,{backgroundColor:hud.status==='failed'?'#6B25288C':'#14563A66'}]}><Text style={s.countText}>{hud.status==='failed'?'Mất thăng bằng':'Về đích!'}</Text></View>}
-  {phase==='result'&&<View style={s.overlay}><Panel><Text style={{color:hud.status==='finished'?palette.green:palette.danger,fontWeight:'900'}}>{hud.status==='finished'?'HOÀN THÀNH':'THẤT BẠI'}</Text><Heading>{hud.status==='finished'?'★'.repeat(result.stars):reasonNames[hud.reason??'EJECT_SLIDE']}</Heading><Body>{hud.elapsed.toFixed(1)} giây · {Math.round(hud.peakSpeed*3.6)} km/h · cân bằng {Math.round(result.balanceScore)}%</Body>{hud.routes.length>0&&<Body>Hướng đã chọn: {hud.routes.map(r=>r==='left'?'trái':'phải').join(' → ')}</Body>}<Action title="Chơi lại" onPress={retry}/>{hud.status==='finished'&&next&&unlocked(next.id,records)&&<Action title={'Tiếp theo · '+next.name} onPress={()=>router.replace({pathname:'/ride/[id]',params:{id:next.id}})}/>}<Action title="Về công viên" secondary onPress={leave}/></Panel></View>}
+  {phase==='result'&&<View style={s.overlay}><Panel><Text style={{color:hud.status==='finished'?palette.green:palette.danger,fontWeight:'900'}}>{hud.status==='finished'?'HOÀN THÀNH':'THẤT BẠI'}</Text><Heading>{hud.status==='finished'?'★'.repeat(result.stars):reasonNames[hud.reason??'EJECT_SLIDE']}</Heading><Body>{hud.elapsed.toFixed(1)} giây · {Math.round(hud.peakSpeed*3.6)} km/h · cân bằng {Math.round(result.balanceScore)}%</Body>{saveNotice!==''&&<Body>{saveNotice}</Body>}{hud.routes.length>0&&<Body>Hướng đã chọn: {hud.routes.map(r=>r==='left'?'trái':'phải').join(' → ')}</Body>}<Action title="Chơi lại" onPress={retry}/>{hud.status==='finished'&&next&&unlocked(next.id,records)&&<Action title={'Tiếp theo · '+next.name} onPress={()=>router.replace({pathname:'/ride/[id]',params:{id:next.id}})}/>}<Action title="Về công viên" secondary onPress={leave}/></Panel></View>}
  </View>
 }
 const s=StyleSheet.create({root:{flex:1,backgroundColor:palette.bg},hud:{position:'absolute',left:16,right:16,gap:7,padding:12,borderRadius:16,backgroundColor:'#08283BDB'},hudRow:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8},label:{color:'#FFFFFF',fontWeight:'700',fontSize:14,flexShrink:1},pause:{minWidth:48,minHeight:48,borderRadius:12,alignItems:'center',justifyContent:'center',backgroundColor:'#315768'},bar:{height:6,borderRadius:3,backgroundColor:'#4A6875',overflow:'hidden'},fill:{height:6,backgroundColor:palette.accent,borderRadius:3},hint:{position:'absolute',left:16,right:16,borderRadius:14,padding:12,gap:8},controls:{position:'absolute',left:16,right:16,flexDirection:'row',gap:16},control:{flex:1,height:80,backgroundColor:'#0E3F55DD',borderRadius:20,alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:'#86D6DE'},controlText:{fontSize:36,fontWeight:'900',color:'#FFF'},overlay:{position:'absolute',top:0,bottom:0,left:0,right:0,backgroundColor:'#05202CD9',justifyContent:'center',padding:24},count:{position:'absolute',top:0,bottom:0,left:0,right:0,alignItems:'center',justifyContent:'center'},countText:{fontSize:36,fontWeight:'900',color:'#FFF',textAlign:'center'}});

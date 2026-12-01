@@ -24,7 +24,9 @@
     "npmInstall": [
       "three",
       "@react-three/fiber",
-      "zustand",
+      "@tanstack/react-query",
+      "react-native-mmkv",
+      "react-native-nitro-modules",
       "react-hook-form",
       "zod",
       "@hookform/resolvers"
