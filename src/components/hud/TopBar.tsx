@@ -30,7 +30,7 @@ const s=StyleSheet.create({
  pause:{width:minTouch,height:minTouch,borderRadius:radius.pill,backgroundColor:colors.hudBg,alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:colors.border},
  stats:{flexDirection:'row',alignItems:'flex-end',justifyContent:'space-between',gap:spacing.lg,paddingHorizontal:spacing.md,paddingVertical:spacing.sm,borderRadius:radius.lg,backgroundColor:colors.hudBg},
  speed:{flexDirection:'row',alignItems:'flex-end',gap:spacing.xs},
- speedNum:{fontFamily:typography.huge.fontFamily,fontSize:40,lineHeight:44,color:colors.text,minWidth:56},
+ speedNum:{fontFamily:typography.huge.fontFamily,fontWeight:typography.huge.fontWeight,fontSize:40,lineHeight:44,color:colors.text,minWidth:56},
  speedUnit:{...typography.caption,color:colors.muted,paddingBottom:6},
  progress:{flex:1,gap:2},
  dist:{...typography.caption,color:colors.muted,textAlign:'right'},

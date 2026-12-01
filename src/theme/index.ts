@@ -18,17 +18,17 @@ export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as cons
 export const radius = { sm: 10, md: 14, lg: 20, xl: 28, pill: 999 } as const;
 export const minTouch = 48;
 
-/** Fredoka đã nạp ở _layout; dùng fontFamily thay fontWeight (Android không ghép weight cho font tùy chỉnh). */
-export const fonts = { regular: 'Fredoka_400Regular', semi: 'Fredoka_600SemiBold', bold: 'Fredoka_700Bold' } as const;
+/** Baloo 2 đã nạp ở _layout (phủ đủ glyph tiếng Việt; Fredoka thiếu 102/134 chữ có dấu nên bị thay bằng font hệ thống); đặt cả fontFamily lẫn fontWeight: fontFamily chọn file Baloo 2, fontWeight để glyph CJK rơi về font hệ thống cùng độ đậm (nếu thiếu thì chữ Nhật/Trung/Hàn bị mảnh). */
+export const fonts = { regular: 'Baloo2_400Regular', semi: 'Baloo2_600SemiBold', bold: 'Baloo2_700Bold' } as const;
 export const typography = {
-  display: { fontFamily: fonts.bold, fontSize: 38, lineHeight: 44 },
-  title: { fontFamily: fonts.bold, fontSize: 28, lineHeight: 34 },
-  heading: { fontFamily: fonts.bold, fontSize: 22, lineHeight: 28 },
-  label: { fontFamily: fonts.semi, fontSize: 14, lineHeight: 18 },
-  body: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 23 },
-  caption: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18 },
-  button: { fontFamily: fonts.bold, fontSize: 17, lineHeight: 22 },
-  huge: { fontFamily: fonts.bold, fontSize: 96, lineHeight: 108 },
+  display: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 38, lineHeight: 44 },
+  title: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 28, lineHeight: 34 },
+  heading: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 22, lineHeight: 28 },
+  label: { fontFamily: fonts.semi, fontWeight: '600', fontSize: 14, lineHeight: 18 },
+  body: { fontFamily: fonts.regular, fontWeight: '400', fontSize: 16, lineHeight: 23 },
+  caption: { fontFamily: fonts.regular, fontWeight: '400', fontSize: 13, lineHeight: 18 },
+  button: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 17, lineHeight: 22 },
+  huge: { fontFamily: fonts.bold, fontWeight: '700', fontSize: 96, lineHeight: 108 },
 } as const;
 
 export const shadows = {
