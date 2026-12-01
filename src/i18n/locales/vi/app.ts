@@ -43,4 +43,5 @@ export default {
  'notice.saveNewer':'Không lưu được: dữ liệu thuộc phiên bản mới hơn.',
  'err.number':'Nhập số hợp lệ','err.range':'Nhập số từ {lo} đến {hi}','err.fullTilt':'Góc tối đa phải lớn hơn vùng chết ít nhất 10 độ.',
  'level.L01.name':'Máng nước khởi đầu','level.L02.name':'Ống xoắn','level.L03.name':'Tàu lượn trên mây','level.L04.name':'Thác rừng xanh','level.L05.name':'Băng trượt tốc độ','level.L06.name':'Máng rẽ đôi','level.L07.name':'Tàu lượn hẻm núi','level.L08.name':'Thác bão','level.L09.name':'Dốc tuyết','level.L10.name':'Tháp rơi','level.L11.name':'Tàu lượn vòng','level.L12.name':'Bậc thầy nước',
+ 'app.name':'Park POV',
 } satisfies Record<keyof typeof base,string>;

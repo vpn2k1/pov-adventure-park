@@ -1,16 +1,17 @@
 {
   "expo": {
-    "name": "POV Adventure Park",
+    "name": "POV Park",
     "slug": "pov-adventure-park",
     "version": "0.1.0",
     "orientation": "portrait",
     "scheme": "povpark",
     "userInterfaceStyle": "dark",
+    "icon": "./assets/branding/icon.png",
     "android": {
-      "package": "com.vpn2k1.povadventurepark"
+      "package": "vpn.digital.pov"
     },
     "ios": {
-      "bundleIdentifier": "com.vpn2k1.povadventurepark",
+      "bundleIdentifier": "vpn.digital.pov",
       "supportsTablet": false
     },
     "plugins": [
@@ -18,12 +19,28 @@
       [
         "expo-sensors",
         {
-          "motionPermission": "Cho phép sử dụng chuyển động để điều khiển trò chơi."
+          "motionPermission": "Allow motion access to control the game by tilting your phone."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#071E2C",
+          "image": "./assets/branding/splash.png",
+          "imageWidth": 240,
+          "resizeMode": "contain"
         }
       ]
     ],
     "experiments": {
       "typedRoutes": false
+    },
+    "locales": {
+      "en": "./locales/en.json",
+      "vi": "./locales/vi.json",
+      "ja": "./locales/ja.json",
+      "zh": "./locales/zh.json",
+      "ko": "./locales/ko.json"
     }
   }
 }

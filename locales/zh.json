@@ -1,0 +1,7 @@
+{
+  "CFBundleDisplayName": "POV乐园",
+  "NSMotionUsageDescription": "允许使用运动传感器，通过倾斜手机来控制游戏。",
+  "android": {
+    "app_name": "POV乐园"
+  }
+}

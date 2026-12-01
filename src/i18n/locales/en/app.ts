@@ -43,4 +43,5 @@ export default {
  'notice.saveNewer':'Could not save: the data belongs to a newer version.',
  'err.number':'Enter a valid number','err.range':'Enter a number from {lo} to {hi}','err.fullTilt':'Max angle must be at least 10 degrees larger than the dead zone.',
  'level.L01.name':'Aqua Starter','level.L02.name':'Spiral Tunnel','level.L03.name':'Sky Coaster','level.L04.name':'Jungle Rapids','level.L05.name':'Ice Dash','level.L06.name':'Split Flume','level.L07.name':'Canyon Coaster','level.L08.name':'Storm Rapids','level.L09.name':'Snow Slope','level.L10.name':'Drop Tower','level.L11.name':'Loop Coaster','level.L12.name':'Aqua Master',
+ 'app.name':'POV Park',
 } as const;

@@ -1,0 +1,7 @@
+{
+  "CFBundleDisplayName": "POV 파크",
+  "NSMotionUsageDescription": "휴대폰을 기울여 게임을 조작하려면 모션 접근을 허용해 주세요.",
+  "android": {
+    "app_name": "POV 파크"
+  }
+}

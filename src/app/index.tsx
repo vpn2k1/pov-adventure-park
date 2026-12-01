@@ -15,7 +15,7 @@ export default function Home(){
   <SafeAreaView style={{flex:1}}><ScrollView contentContainerStyle={[styles.page,{flexGrow:1,justifyContent:'center',gap:spacing.xl}]}>
    <View style={s.hero}>
     <View style={s.icons}>{(['slide','raft','rail','ice','fall'] as const).map(f=><View key={f} style={s.iconDot}><Icon name={familyIcons[f]} size={22} color={colors.accent}/></View>)}</View>
-    <Text style={s.kicker}>POV • 2.5D</Text><Text accessibilityRole="header" style={s.title}>ADVENTURE{'\n'}PARK</Text>
+    <Text style={s.kicker}>ADVENTURE • 2.5D</Text><Text accessibilityRole="header" style={s.title}>{t('app.name').toUpperCase().replace(' ','\n')}</Text>
     <Body>{t('home.tagline')}</Body>
    </View>
    <Card>

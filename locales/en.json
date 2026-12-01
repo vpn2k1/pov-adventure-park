@@ -1,0 +1,7 @@
+{
+  "CFBundleDisplayName": "POV Park",
+  "NSMotionUsageDescription": "Allow motion access to control the game by tilting your phone.",
+  "android": {
+    "app_name": "POV Park"
+  }
+}

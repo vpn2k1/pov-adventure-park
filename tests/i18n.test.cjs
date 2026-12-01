@@ -26,3 +26,10 @@ test('every level has a name and description in every language; English name mat
  for(let i=1;i<=12;i++){const id='L'+String(i).padStart(2,'0'),j=JSON.parse(fs.readFileSync(path.join(__dirname,'../levels',id+'.json'),'utf8'));
   for(const l of langs){const d=load(l,'app');for(const k of ['name','desc'])assert.ok(String(d[`level.${id}.${k}`]??'').trim(),`${l} ${id} ${k}`)}
   assert.equal(load('en','app')[`level.${id}.name`],j.name,id)}});
+test('app.json: package id, and OS-level app name per language matches the in-app name',()=>{
+ const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),app=JSON.parse(fs.readFileSync(path.join(root,'app.json'),'utf8')).expo;
+ assert.equal(app.android.package,'vpn.digital.pov');assert.equal(app.ios.bundleIdentifier,'vpn.digital.pov');
+ for(const l of langs){
+  assert.ok(app.locales[l],`app.json locales.${l}`);const f=JSON.parse(fs.readFileSync(path.join(root,app.locales[l]),'utf8')),name=load(l,'app')['app.name'];
+  assert.equal(f.android.app_name,name,`${l} android`);assert.equal(f.CFBundleDisplayName,name,`${l} ios`);assert.ok(f.NSMotionUsageDescription,`${l} motion text`)}
+ assert.equal(app.name,load('en','app')['app.name'])});

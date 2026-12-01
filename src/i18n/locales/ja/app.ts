@@ -43,4 +43,5 @@ export default {
  'notice.saveNewer':'保存できません。データが新しいバージョンのものです。',
  'err.number':'有効な数値を入力してください','err.range':'{lo}～{hi}の数値を入力してください','err.fullTilt':'最大角度は遊び角度より10度以上大きくしてください。',
  'level.L01.name':'アクア入門','level.L02.name':'らせんトンネル','level.L03.name':'スカイコースター','level.L04.name':'ジャングル急流','level.L05.name':'アイスダッシュ','level.L06.name':'分岐スライダー','level.L07.name':'キャニオンコースター','level.L08.name':'嵐の急流','level.L09.name':'雪のスロープ','level.L10.name':'ドロップタワー','level.L11.name':'ループコースター','level.L12.name':'アクアマスター',
+ 'app.name':'POVパーク',
 } satisfies Record<keyof typeof base,string>;

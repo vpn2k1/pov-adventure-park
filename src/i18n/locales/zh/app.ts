@@ -43,4 +43,5 @@ export default {
  'notice.saveNewer':'无法保存：数据属于更新的版本。',
  'err.number':'请输入有效数字','err.range':'请输入 {lo} 到 {hi} 之间的数字','err.fullTilt':'最大角度必须比死区至少大 10 度。',
  'level.L01.name':'水上初体验','level.L02.name':'螺旋隧道','level.L03.name':'天空过山车','level.L04.name':'丛林激流','level.L05.name':'冰上疾驰','level.L06.name':'分岔水道','level.L07.name':'峡谷过山车','level.L08.name':'风暴激流','level.L09.name':'雪坡','level.L10.name':'自由落体塔','level.L11.name':'回环过山车','level.L12.name':'水上大师',
+ 'app.name':'POV乐园',
 } satisfies Record<keyof typeof base,string>;

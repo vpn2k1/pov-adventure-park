@@ -1,0 +1,7 @@
+{
+  "CFBundleDisplayName": "Park POV",
+  "NSMotionUsageDescription": "Cho phép sử dụng chuyển động để điều khiển trò chơi.",
+  "android": {
+    "app_name": "Park POV"
+  }
+}

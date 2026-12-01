@@ -43,4 +43,5 @@ export default {
  'notice.saveNewer':'저장할 수 없어요. 데이터가 더 최신 버전의 것이에요.',
  'err.number':'올바른 숫자를 입력하세요','err.range':'{lo}에서 {hi} 사이의 숫자를 입력하세요','err.fullTilt':'최대 각도는 데드존보다 10도 이상 커야 해요.',
  'level.L01.name':'아쿠아 입문','level.L02.name':'나선 터널','level.L03.name':'스카이 코스터','level.L04.name':'정글 급류','level.L05.name':'아이스 대시','level.L06.name':'갈림 수로','level.L07.name':'캐니언 코스터','level.L08.name':'폭풍 급류','level.L09.name':'눈 슬로프','level.L10.name':'드롭 타워','level.L11.name':'루프 코스터','level.L12.name':'아쿠아 마스터',
+ 'app.name':'POV 파크',
 } satisfies Record<keyof typeof base,string>;
