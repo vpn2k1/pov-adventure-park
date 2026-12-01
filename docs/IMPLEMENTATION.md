@@ -31,3 +31,9 @@ Run [45585427403](https://github.com/vpn2k1/pov-adventure-park/actions/runs/4558
 - metro.config.js ép một bản `three` (CJS) để R3F và mã app dùng chung constructor.
 - Đã xem trên máy thật (Android arm64, dev build): Home, Park, Settings, ride L01/L03/L05/L08/L10. CHƯA đo FPS, draw call, 10 lần retry, GL context khi vào/ra Home nhiều lần; comfort bật/tắt trên máy chưa xem.
 - Đo trên máy thật (dev build, Android arm64, 1 canvas): 16–24 draw call, 19–35 nghìn tam giác (ngân sách <100 / <100k). FPS ban đầu 15–23 khi ride do React render lại HUD 10 Hz; sau khi hạ HUD xuống 5 Hz và memo hóa các thành phần HUD: L10 43–45 FPS, L03 32–40 FPS (≥30). Chưa đo bản release, chưa đo L01/L05/L08/L11/L12, chưa đo p95 frame time chính thức. Lưu ý khi test: mỗi deep link `povpark://ride/..` đẩy thêm một màn (và một canvas GL) lên stack, làm sai số đo nếu không tắt app giữa các lần.
+
+## Mô hình dựng bằng Blender (01/12/2026)
+- `tools/blender/` (kit.py + models.py): `blender -b --python tools/blender/models.py [-- legs raft ...]` dựng mô hình low-poly (primitive + bevel), nướng AO bằng ray cast vào màu đỉnh, xuất `assets/models/*.json` (vị trí mm, pháp tuyến, màu tuyến tính) và render ảnh xem trước vào `docs/art/` (ảnh xem trước dùng đèn của Blender nên màu lệch so với trong game).
+- App nạp bằng `src/components/scene/models.tsx` (không dùng bộ nạp GLB, tránh rủi ro trên native). Hiện có: legs, raft, car (POV), palm, pine, pine_snow, round_tree, rock (props). Bụi và cột cờ vẫn là hình học sinh từ code.
+- Đã xem trên máy: POV chân/phao/đầu toa, cây và đá ở L01/L03/L08. Chưa làm: tháp rơi L10, cổng, thành ống/đường trượt, ảnh 2D render cho Home/thẻ level. Chưa đo lại FPS với mô hình mới (mesh legs ~1.4k tam giác, raft ~1.3k).
+- Lưu ý bẫy khi dựng: hình trụ của Blender có trục Z; co giãn theo Z để kéo dài.

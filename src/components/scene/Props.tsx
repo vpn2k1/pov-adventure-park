@@ -6,22 +6,18 @@ import { offset,type Path } from '@/domain/path';
 import { scatter } from '@/domain/scatter';
 import { col,Instances,litMaterial,matrices,merge,part,useDisposable } from './geo';
 import { groundPlace,terrainDy } from './Ground';
+import { meshGeometry,models } from './models';
 import { dropFor } from './Track';
 const cyl=(a:number,b:number,h:number,n=5)=>new THREE.CylinderGeometry(a,b,h,n);
 const cone=(r:number,h:number,n=6)=>new THREE.ConeGeometry(r,h,n);
-function treeGeometry(theme:WorldTheme){
- const leaf=theme.leaf;
- if(theme.props==='pine')return merge([part(cyl(.13,.2,1.2),'#7A5638',[0,.6,0]),part(cone(1.25,2.2),'#2F7A5E',[0,2,0]),part(cone(.95,1.8),'#37896A',[0,3.1,0]),part(cone(.62,1),'#FFFFFF',[0,2.6,0]),part(cone(.5,.85),'#FFFFFF',[0,3.575,0])]);
- if(theme.props==='palm')return merge([part(cyl(.1,.17,3.6),'#A5744A',[0,1.8,0]),...Array.from({length:5},(_,k)=>part(cone(.3,2.2,4).translate(0,1.1,0),k%2?leaf:col(leaf).multiplyScalar(.85).getStyle(),[0,3.6,0],[0,k*Math.PI*2/5,-1.25],[1.6,1,.3]))]);
- return merge([part(cyl(.14,.2,1.5),'#8A5E3C',[0,.75,0]),part(new THREE.IcosahedronGeometry(1.1,0),leaf,[0,2.3,0]),part(new THREE.IcosahedronGeometry(.75,0),col(leaf).lerp(col('#FFFFFF'),.2).getStyle(),[.5,3,.2])]);
-}
+const treeGeometry=(theme:WorldTheme)=>meshGeometry(theme.props==='pine'?models.pineSnow:theme.props==='palm'?models.palm:models.roundTree);
 const bushGeometry=(theme:WorldTheme)=>merge([part(new THREE.IcosahedronGeometry(.7,0),col(theme.leaf).multiplyScalar(.85).getStyle(),[0,.35,0],[0,0,0],[1.2,.8,1.1]),part(new THREE.IcosahedronGeometry(.45,0),col(theme.leaf).getStyle(),[.6,.25,.2])]);
-const rockGeometry=(theme:WorldTheme)=>{const c=theme.props==='pine'?'#8394A6':'#8E8A92';return merge([part(new THREE.DodecahedronGeometry(.7,0),c,[0,.3,0],[0,0,0],[1.2,.8,1]),part(new THREE.DodecahedronGeometry(.4,0),col(c).multiplyScalar(.85).getStyle(),[.7,.15,.3])])};
+const rockGeometry=()=>meshGeometry(models.rock);
 const flagGeometry=(theme:WorldTheme)=>merge([part(cyl(.05,.06,3.2),'#F4F4F4',[0,1.6,0]),part(new THREE.BoxGeometry(.9,.5,.05),theme.accent,[.45,2.95,0])]);
 // ~120-200 instance rải xác định (PRNG theo chiều dài) vào 4 InstancedMesh: cây, bụi, đá, cột cờ.
 export function Props({level,path,theme}:{level:Level;path:Path;theme:WorldTheme}){
  const w=level.params.halfWidth,L=level.lengthM;
- const geo=useDisposable(()=>{const g={tree:treeGeometry(theme),bush:bushGeometry(theme),rock:rockGeometry(theme),flag:flagGeometry(theme)};return {...g,dispose(){Object.values(g).forEach(x=>x.dispose())}}},[theme]);
+ const geo=useDisposable(()=>{const g={tree:treeGeometry(theme),bush:bushGeometry(theme),rock:rockGeometry(),flag:flagGeometry(theme)};return {...g,dispose(){Object.values(g).forEach(x=>x.dispose())}}},[theme]);
  const mat=useDisposable(()=>litMaterial(),[]);
  const data=useMemo(()=>{
   const place=groundPlace(dropFor(level)),items=scatter(Math.min(200,Math.max(130,Math.round(L*.5))),L,Math.round(L*1000)+7,w+3,w+24);
