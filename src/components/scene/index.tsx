@@ -4,6 +4,7 @@ import { themeFor } from '@/domain/levels';
 import { createPath } from '@/domain/path';
 import { AttractDriver,Driver } from './Driver';
 import { Ground } from './Ground';
+import { Pov } from './Pov';
 import { Props } from './Props';
 import { Sky } from './Sky';
 import { Track } from './Track';
@@ -16,6 +17,6 @@ export const RideScene=memo(function RideScene(props:SceneProps){
   <fog attach="fog" args={[theme.fog,theme.fogNear,theme.fogFar]}/>
   <hemisphereLight args={[theme.skyBottom,theme.ground,1.5]}/><directionalLight position={[8,18,10]} intensity={1.6} color={theme.sun}/>
   <Sky theme={theme}/><Ground level={level} path={path} theme={theme}/><Track level={level} path={path} theme={theme} session={session}/><Props level={level} path={path} theme={theme}/>
-  {props.attract?<AttractDriver level={level} path={path}/>:<Driver {...props} path={path}/>}
+  {props.attract?<AttractDriver level={level} path={path}/>:<><Driver {...props} path={path}/><Pov level={level} session={props.session} comfort={props.comfort}/></>}
  </Canvas>
 });

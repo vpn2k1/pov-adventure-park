@@ -1,5 +1,5 @@
 import { useCallback,useEffect,useRef,useState } from 'react';
-import { AppState,BackHandler,Image,ScrollView,StyleSheet,Text,View } from 'react-native';
+import { AppState,BackHandler,ScrollView,StyleSheet,Text,View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useKeepAwake } from 'expo-keep-awake';
@@ -68,7 +68,6 @@ export function RideScreen({level}:{level:Level}){
  const playing=phase==='ride'||phase==='countdown';
  return <View style={s.root}>
   <RideBoundary key={attempt} onExit={leave}><RideScene level={level} session={session} read={read} comfort={settings.comfort} onHud={setHud} onEvents={onEvents} onLost={onLost}/></RideBoundary>
-  {playing&&<View pointerEvents="none" style={{position:'absolute',alignItems:'center',left:0,right:0,bottom:insets.bottom+(mode==='touch'?185:94)}}><Image source={level.family==='rail'||level.family==='fall'?require('../../assets/prototype/coaster.webp'):level.family==='raft'?require('../../assets/prototype/raft.webp'):require('../../assets/prototype/feet.webp')} resizeMode="contain" style={{width:140,height:86,transform:[{translateX:Math.max(-25,Math.min(25,corrective*12))}]}}/></View>}
   {phase==='ride'&&hud.warning&&<Vignette/>}
   <TopBar top={insets.top+10} levelId={level.id} name={level.name} progress={hud.s/level.lengthM} speedKmh={Math.round(hud.v*3.6)} distanceM={Math.floor(hud.s)} lengthM={level.lengthM} onPause={playing?()=>pause():undefined}/>
   {playing&&<View pointerEvents="none" style={[s.hint,{bottom:insets.bottom+(mode==='touch'?116:30)}]}><Hint text={hint} warning={hud.warning}/><BalanceMeter value={meter} risk={hud.risk} warning={hud.warning}/></View>}

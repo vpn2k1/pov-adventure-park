@@ -24,3 +24,9 @@ Giới hạn: chưa import các asset WebP/GLB/WAV gốc do môi trường khôn
 
 ## CI evidence
 Run [45585427403](https://github.com/vpn2k1/pov-adventure-park/actions/runs/45585427403), commit `eaeb4ca`, cả core và expo jobs thành công: 14 test logic, npm install, Expo dependency check, Expo Doctor 20/20, tsc --noEmit và expo export --platform android. Không bao gồm Gradle APK/signing hoặc native playtest. npm audit báo 3 moderate vulnerabilities, cần rà soát trước release. Asset preview được thêm ở commit sau đó.
+
+## Giao diện 3D low-poly (01/12/2026)
+- Cảnh ride: src/components/scene/ (Sky, Track, Water, Ground, Props, Driver, Pov). Theme theo `world` của catalog (src/domain/levels.ts, `themeFor`), props rải bằng PRNG có seed (src/domain/scatter.ts, có test). POV là mô hình 3D low-poly gắn camera + 20 vạch tốc độ (giảm còn 8 khi comfort); sprite 80px không còn dùng trong ride.
+- UI: src/theme, src/components/ui.tsx, src/components/hud/, Home có nền attract (L01), Park dạng bản đồ, Settings dùng Stepper. Font Fredoka.
+- metro.config.js ép một bản `three` (CJS) để R3F và mã app dùng chung constructor.
+- Đã xem trên máy thật (Android arm64, dev build): Home, Park, Settings, ride L01/L03/L05/L08/L10. CHƯA đo FPS, draw call, 10 lần retry, GL context khi vào/ra Home nhiều lần; comfort bật/tắt trên máy chưa xem.
