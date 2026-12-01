@@ -2,13 +2,20 @@ import { Stack } from 'expo-router/stack';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect,useState } from 'react';
 import { ActivityIndicator,View } from 'react-native';
+import { useFonts } from 'expo-font';
+import { Fredoka_400Regular } from '@expo-google-fonts/fredoka/400Regular';
+import { Fredoka_600SemiBold } from '@expo-google-fonts/fredoka/600SemiBold';
+import { Fredoka_700Bold } from '@expo-google-fonts/fredoka/700Bold';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '@/stores/progress';
 import { migrateLegacy } from '@/stores/storage';
 import { palette } from '@/components/ui';
+import { fonts } from '@/theme';
 export default function Layout(){
  const [ready,setReady]=useState(false);
+ const [fontsLoaded,fontError]=useFonts({[fonts.regular]:Fredoka_400Regular,[fonts.semi]:Fredoka_600SemiBold,[fonts.bold]:Fredoka_700Bold});
  useEffect(()=>{void migrateLegacy().finally(()=>setReady(true))},[]);
- if(!ready)return <View style={{flex:1,backgroundColor:palette.bg,justifyContent:'center'}}><ActivityIndicator color={palette.accent}/></View>;
- return <QueryClientProvider client={queryClient}><StatusBar style="light"/><Stack screenOptions={{headerStyle:{backgroundColor:palette.bg},headerTintColor:palette.text,contentStyle:{backgroundColor:palette.bg}}}><Stack.Screen name="index" options={{headerShown:false}}/><Stack.Screen name="park" options={{title:'Công viên'}}/><Stack.Screen name="settings" options={{title:'Cài đặt'}}/><Stack.Screen name="ride/[id]" options={{headerShown:false,gestureEnabled:false,animation:'none'}}/></Stack></QueryClientProvider>;
+ // Lỗi nạp font không được chặn app: rơi về font hệ thống.
+ if(!ready||(!fontsLoaded&&!fontError))return <View style={{flex:1,backgroundColor:palette.bg,justifyContent:'center'}}><ActivityIndicator color={palette.accent}/></View>;
+ return <QueryClientProvider client={queryClient}><StatusBar style="light"/><Stack screenOptions={{headerStyle:{backgroundColor:palette.bg},headerTintColor:palette.text,headerTitleStyle:{fontFamily:fonts.bold},contentStyle:{backgroundColor:palette.bg}}}><Stack.Screen name="index" options={{headerShown:false}}/><Stack.Screen name="park" options={{title:'Công viên'}}/><Stack.Screen name="settings" options={{title:'Cài đặt'}}/><Stack.Screen name="ride/[id]" options={{headerShown:false,gestureEnabled:false,animation:'none'}}/></Stack></QueryClientProvider>;
 }

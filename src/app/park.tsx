@@ -1,8 +1,44 @@
 import { router } from 'expo-router';
-import { ScrollView,Text,View } from 'react-native';
+import { Pressable,ScrollView,StyleSheet,Text,View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { levels,descriptions,familyNames } from '@/domain/levels';
 import { useProgress,unlocked } from '@/stores/progress';
-import { Action,Body,Heading,Panel,palette,styles } from '@/components/ui';
+import { Body,Heading,Icon,StarRow,styles } from '@/components/ui';
+import { colors,familyIcons,minTouch,radius,shadows,spacing,typography,worldGradients,worldNames,worldOf } from '@/theme';
 export default function Park(){const {records}=useProgress();
- return <ScrollView style={styles.screen} contentContainerStyle={styles.page}><Heading>12 thử thách</Heading><Body>Hoàn thành màn trước để mở màn kế tiếp.</Body>{levels.map((l,i)=>{const open=unlocked(l.id,records);return <Panel key={l.id}><View style={{flexDirection:'row',justifyContent:'space-between'}}><Text style={{color:palette.accent,fontWeight:'800'}}>{String(i+1).padStart(2,'0')} • {familyNames[l.family]}</Text><Text style={{color:palette.warn}}>{records[l.id]?'★'.repeat(records[l.id].stars):'Độ khó '+l.difficulty+'/5'}</Text></View><Text style={{color:palette.text,fontSize:22,fontWeight:'800'}}>{l.name}</Text><Body>{descriptions[l.id]} · {l.lengthM} m</Body>{records[l.id]&&<Body>Kỷ lục: {records[l.id].bestTime.toFixed(1)} s</Body>}<Action title={open?'Trải nghiệm':'🔒 Chưa mở khóa'} disabled={!open} onPress={()=>router.push({pathname:'/ride/[id]',params:{id:l.id}})}/></Panel>})}</ScrollView>
+ return <ScrollView style={styles.screen} contentContainerStyle={styles.page}><Heading>12 thử thách</Heading><Body>Hoàn thành màn trước để mở màn kế tiếp.</Body>
+  <View style={{marginTop:spacing.sm}}>{levels.map((l,i)=>{
+   const open=unlocked(l.id,records),rec=records[l.id],world=worldOf(l.id),g=worldGradients[world],last=i===levels.length-1;
+   return <View key={l.id} style={s.row}>
+    <View style={s.rail}>
+     <LinearGradient colors={open?g:['#2B4656','#1D3441']} style={s.node}><Icon name={open?familyIcons[l.family]:'lock-closed'} size={26} color={open?colors.text:colors.muted}/></LinearGradient>
+     {!last&&<View style={[s.line,{backgroundColor:rec?g[0]:colors.border}]}/>}
+    </View>
+    <Pressable accessibilityRole="button" accessibilityLabel={`${l.name}. ${open?(rec?`${rec.stars} sao`:`Độ khó ${l.difficulty} trên 5`):'Chưa mở khóa'}`} accessibilityState={{disabled:!open}} disabled={!open} onPress={()=>router.push({pathname:'/ride/[id]',params:{id:l.id}})} style={({pressed})=>[s.cardWrap,pressed&&{opacity:.85}]}>
+     <LinearGradient colors={open?g:['#23394A','#1A2D3A']} start={{x:0,y:0}} end={{x:1,y:1}} style={[s.card,shadows.card,!open&&{opacity:.7}]}>
+      <View style={s.top}><Text style={s.meta}>{String(i+1).padStart(2,'0')} • {familyNames[l.family]}</Text>{rec?<StarRow stars={rec.stars} size={18}/>:<View style={s.dots} accessibilityElementsHidden>{[1,2,3,4,5].map(d=><View key={d} style={[s.dot,d<=l.difficulty&&{backgroundColor:colors.gold}]}/>)}</View>}</View>
+      <Text style={s.name}>{l.name}</Text>
+      <Text style={s.desc}>{descriptions[l.id]}</Text>
+      <View style={s.top}><Text style={s.meta}>{worldNames[world]} · {l.lengthM} m{rec?` · Kỷ lục ${rec.bestTime.toFixed(1)} s`:''}</Text>
+       <View style={s.chip}><Icon name={open?'play':'lock-closed'} size={14} color={colors.onAccent}/><Text style={s.chipText}>{open?'Trải nghiệm':'Chưa mở khóa'}</Text></View></View>
+     </LinearGradient>
+    </Pressable>
+   </View>})}</View>
+ </ScrollView>
 }
+const s=StyleSheet.create({
+ row:{flexDirection:'row',gap:spacing.md},
+ rail:{alignItems:'center',width:56},
+ node:{width:56,height:56,borderRadius:radius.pill,alignItems:'center',justifyContent:'center',borderWidth:3,borderColor:colors.bg},
+ line:{flex:1,width:6,borderRadius:3,marginVertical:-2},
+ cardWrap:{flex:1,minHeight:minTouch,marginBottom:spacing.lg},
+ card:{borderRadius:radius.lg,padding:spacing.lg,gap:spacing.xs},
+ top:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:spacing.sm},
+ meta:{...typography.caption,color:'#FFFFFFE6',flexShrink:1},
+ name:{...typography.heading,color:colors.text},
+ desc:{...typography.caption,color:'#FFFFFFE6'},
+ dots:{flexDirection:'row',gap:3},
+ dot:{width:9,height:9,borderRadius:5,backgroundColor:'#FFFFFF44'},
+ chip:{flexDirection:'row',alignItems:'center',gap:4,backgroundColor:'#F4FBFFE6',paddingHorizontal:spacing.sm,paddingVertical:4,borderRadius:radius.pill},
+ chipText:{...typography.label,fontSize:12,color:colors.onAccent},
+});

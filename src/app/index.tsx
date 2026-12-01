@@ -1,10 +1,46 @@
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Text,View,ScrollView } from 'react-native';
-import { Action,Body,Heading,Panel,palette,styles } from '@/components/ui';
+import { ScrollView,StyleSheet,Text,View } from 'react-native';
+import { Body,Button,Card,Icon,StarRow,styles } from '@/components/ui';
+import { HeroBg } from '@/components/hero-bg';
 import { levels } from '@/domain/levels';
 import { unlocked,useProgress } from '@/stores/progress';
+import { colors,familyIcons,radius,spacing,typography } from '@/theme';
 export default function Home(){
  const {records,notice}=useProgress();const next=levels.find(l=>unlocked(l.id,records)&&!records[l.id])??levels[0];
- return <SafeAreaView style={styles.screen}><ScrollView contentContainerStyle={[styles.page,{flexGrow:1,justifyContent:'center'}]}><Text style={{color:palette.accent,fontWeight:'800',letterSpacing:4}}>POV • 2.5D</Text><Heading>ADVENTURE PARK</Heading><Body>Nghiêng máy. Giữ thăng bằng. Chinh phục công viên.</Body><Panel><Text style={{color:palette.text,fontSize:20,fontWeight:'800'}}>Hành trình của bạn</Text><Body>{Object.keys(records).length} / {levels.length} trò đã chinh phục</Body><View style={{height:8,borderRadius:4,backgroundColor:palette.bg}}><View style={{height:8,borderRadius:4,backgroundColor:palette.accent,width:(Object.keys(records).length/levels.length*100)+'%' as `${number}%`}}/></View>{notice!==''&&<Body>{notice}</Body>}</Panel><Action title={'Tiếp tục · '+next.name} onPress={()=>router.push({pathname:'/ride/[id]',params:{id:next.id}})}/><Action title="Chọn trò chơi" secondary onPress={()=>router.push('/park')}/><Action title="Cài đặt" secondary onPress={()=>router.push('/settings')}/><Body>Prototype • Nên chơi khi ngồi yên. Dừng nếu chóng mặt.</Body></ScrollView></SafeAreaView>
+ const done=Object.keys(records).length,stars=Object.values(records).reduce((a,r)=>a+r.stars,0);
+ return <View style={styles.screen}>
+  {/* hero-bg */}<HeroBg/>
+  <SafeAreaView style={{flex:1}}><ScrollView contentContainerStyle={[styles.page,{flexGrow:1,justifyContent:'center',gap:spacing.xl}]}>
+   <View style={s.hero}>
+    <View style={s.icons}>{(['slide','raft','rail','ice','fall'] as const).map(f=><View key={f} style={s.iconDot}><Icon name={familyIcons[f]} size={22} color={colors.accent}/></View>)}</View>
+    <Text style={s.kicker}>POV • 2.5D</Text><Text accessibilityRole="header" style={s.title}>ADVENTURE{'\n'}PARK</Text>
+    <Body>Nghiêng máy. Giữ thăng bằng. Chinh phục công viên.</Body>
+   </View>
+   <Card>
+    <View style={s.row}><Icon name="trophy" size={24} color={colors.gold}/><Text style={s.cardTitle}>Hành trình của bạn</Text></View>
+    <View style={[s.row,{justifyContent:'space-between'}]}><Body>{done} / {levels.length} trò đã chinh phục</Body><StarRow stars={Math.min(3,Math.round(stars/Math.max(1,done)))} size={18}/></View>
+    <View accessible accessibilityLabel={`Đã hoàn thành ${done} trên ${levels.length}`} style={s.bar}><View style={[s.fill,{width:(done/levels.length*100)+'%' as `${number}%`}]}/></View>
+    {notice!==''&&<Body>{notice}</Body>}
+   </Card>
+   <View style={{gap:spacing.md}}>
+    <Button title={'Tiếp tục · '+next.name} icon="play" onPress={()=>router.push({pathname:'/ride/[id]',params:{id:next.id}})}/>
+    <Button title="Chọn trò chơi" icon="map" secondary onPress={()=>router.push('/park')}/>
+    <Button title="Cài đặt" icon="settings" secondary onPress={()=>router.push('/settings')}/>
+   </View>
+   <Text style={s.foot}>Prototype • Nên chơi khi ngồi yên. Dừng nếu chóng mặt.</Text>
+  </ScrollView></SafeAreaView>
+ </View>
 }
+const s=StyleSheet.create({
+ hero:{gap:spacing.sm},
+ icons:{flexDirection:'row',gap:spacing.sm,marginBottom:spacing.sm},
+ iconDot:{width:40,height:40,borderRadius:radius.pill,backgroundColor:'#08283BB3',alignItems:'center',justifyContent:'center'},
+ kicker:{...typography.label,color:colors.accent,letterSpacing:4},
+ title:{...typography.display,fontSize:52,lineHeight:56,color:colors.text},
+ row:{flexDirection:'row',alignItems:'center',gap:spacing.sm},
+ cardTitle:{...typography.heading,color:colors.text},
+ bar:{height:10,borderRadius:5,backgroundColor:colors.bg,overflow:'hidden'},
+ fill:{height:10,borderRadius:5,backgroundColor:colors.accent},
+ foot:{...typography.caption,color:colors.muted,textAlign:'center'},
+});

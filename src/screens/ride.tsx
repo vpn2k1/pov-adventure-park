@@ -1,5 +1,5 @@
 import { useCallback,useEffect,useRef,useState } from 'react';
-import { AppState,BackHandler,Image,Pressable,StyleSheet,Text,View } from 'react-native';
+import { AppState,BackHandler,Image,ScrollView,StyleSheet,Text,View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useKeepAwake } from 'expo-keep-awake';
@@ -12,7 +12,9 @@ import { useProgress,useCompleteLevel,unlocked } from '@/stores/progress';
 import { useMotionInput } from '@/hooks/use-motion-input';
 import { RideScene } from '@/components/ride-scene';
 import { RideBoundary } from '@/components/ride-boundary';
-import { Action,Body,Heading,Panel,palette } from '@/components/ui';
+import { Body,Button,Card,Heading,Icon,Label } from '@/components/ui';
+import { BalanceMeter,Countdown,Hint,Result,TouchPad,TopBar,Vignette } from '@/components/hud';
+import { colors,spacing,typography } from '@/theme';
 const reasonNames:Record<Reason,string>={EJECT_SLIDE:'Văng khỏi máng',HIT_WALL:'Va thành ống',DERAIL:'Mất cân bằng trên ray',CAPSIZE:'Lật bè',HIT_ROCK:'Va đá',OFF_TRACK:'Trượt khỏi đường',WRONG_GATE:'Chọn sai cổng',UNSTABLE_LANDING:'Mất cân bằng khi hãm'};
 type Phase='prepare'|'countdown'|'ride'|'pause'|'impact'|'result';
 export function RideScreen({level}:{level:Level}){
@@ -61,19 +63,33 @@ export function RideScreen({level}:{level:Level}){
  const hint=hud.warning?(corrective>0?'Nghiêng trái để phục hồi':'Nghiêng phải để phục hồi'):near?(nextEvent.kind==='gate'?(nextEvent.zones.length>1?'Chọn cổng trái hoặc phải':nextEvent.zones[0].route==='left'?'Cổng trái phía trước':'Cổng phải phía trước'):nextEvent.kind==='rock'?(nextEvent.minX<0?'Đá bên trái — tránh sang phải':'Đá bên phải — tránh sang trái'):'Giữ máy cân bằng khi hãm'):Math.abs(p.curvature)>.01?(p.curvature>0?'Cua phải phía trước':'Cua trái phía trước'):'Giữ máy cân bằng';
  const chooseTouch=()=>{latest.current.reset();setMode('touch');setNotice('')};
  const prepare=phase==='prepare'||phase==='pause';
+ const meter=level.family==='rail'||level.family==='fall'?hud.balance/level.params.balanceLimit:hud.x/level.params.halfWidth;
+ const tiltStatus=motion.status==='unavailable'?'Không có quyền hoặc không có cảm biến.':motion.status==='flat'?'Giữ máy dọc, không đặt nằm phẳng.':motion.calibrated?'Đã hiệu chỉnh.':motion.stable?'Giữ ổn định và xác nhận.':'Giữ điện thoại dọc, yên trong 1 giây.';
+ const playing=phase==='ride'||phase==='countdown';
  return <View style={s.root}>
   <RideBoundary key={attempt} onExit={leave}><RideScene level={level} session={session} read={read} comfort={settings.comfort} onHud={setHud} onEvents={onEvents} onLost={onLost}/></RideBoundary>
-  {(phase==='ride'||phase==='countdown')&&<View pointerEvents="none" style={{position:'absolute',alignItems:'center',left:0,right:0,bottom:insets.bottom+(mode==='touch'?185:94)}}><Image source={level.family==='rail'||level.family==='fall'?require('../../assets/prototype/coaster.webp'):level.family==='raft'?require('../../assets/prototype/raft.webp'):require('../../assets/prototype/feet.webp')} resizeMode="contain" style={{width:140,height:86,transform:[{translateX:Math.max(-25,Math.min(25,corrective*12))}]}}/></View>}
-  <View pointerEvents="box-none" style={[s.hud,{top:insets.top+10}]}><View style={s.hudRow}><Text style={s.label}>{level.id} • {level.name}</Text>{(phase==='ride'||phase==='countdown')&&<Pressable accessibilityRole="button" accessibilityLabel="Tạm dừng" onPress={()=>pause()} style={s.pause}><Text style={s.label}>Ⅱ</Text></Pressable>}</View><View style={s.bar}><View style={[s.fill,{width:(hud.s/level.lengthM*100)+'%' as `${number}%`}]}/></View><Text style={s.label}>{Math.round(hud.v*3.6)} km/h · {Math.floor(hud.s)}/{level.lengthM} m</Text></View>
-  {(phase==='ride'||phase==='countdown')&&<View pointerEvents="none" style={[s.hint,{bottom:insets.bottom+(mode==='touch'?116:30),backgroundColor:hud.warning?'#7C2E28E8':'#08283BDB'}]}><Text style={s.label}>{hint}</Text><View style={s.bar}><View style={[s.fill,{backgroundColor:hud.warning?palette.danger:palette.green,width:Math.min(100,hud.risk*100)+'%' as `${number}%`}]}/></View></View>}
-  {phase==='ride'&&mode==='touch'&&<View style={[s.controls,{bottom:insets.bottom+18}]}>{[-1,1].map(dir=><Pressable key={dir} accessibilityRole="button" accessibilityLabel={dir<0?'Nghiêng trái':'Nghiêng phải'} onPressIn={()=>{latest.current.touch.current=dir}} onPressOut={()=>{if(latest.current.touch.current===dir)latest.current.touch.current=0}} style={s.control}><Text style={s.controlText}>{dir<0?'←':'→'}</Text></Pressable>)}</View>}
-  {phase==='countdown'&&<View pointerEvents="none" style={s.count}><Text style={s.countText}>{count||'GO'}</Text></View>}
-  {prepare&&<View style={s.overlay}><Panel><Text style={{color:palette.accent,fontWeight:'800'}}>{level.id} · {phase==='pause'?'TẠM DỪNG':'SẴN SÀNG'}</Text><Heading>{level.name}</Heading><Body>{descriptions[level.id]}</Body>{notice!==''&&<Text style={{color:palette.warn}}>{notice}</Text>}
-   {mode==='tilt'?<><Body>{motion.status==='unavailable'?'Không có quyền hoặc không có cảm biến.':motion.status==='flat'?'Giữ máy dọc, không đặt nằm phẳng.':motion.calibrated?'Đã hiệu chỉnh.':motion.stable?'Giữ ổn định và xác nhận.':'Giữ điện thoại dọc, yên trong 1 giây.'}</Body><Action title={motion.calibrated?'Hiệu chỉnh lại':'Hiệu chỉnh'} disabled={!motion.stable} onPress={()=>{if(!motion.calibrate())setNotice('Giữ máy yên rồi thử lại.');else setNotice('Đã hiệu chỉnh thành công.')}}/><Action title="Dùng nút chạm" secondary onPress={chooseTouch}/></>:<Body>Nhấn giữ trái hoặc phải, thả để về giữa.</Body>}
-   <Action title={phase==='pause'?'Tiếp tục':'Bắt đầu'} disabled={!active||(mode==='tilt'&&!motion.calibrated)} onPress={start}/>{phase==='pause'&&<Action title="Chơi lại từ đầu" secondary onPress={retry}/>}<Action title="Về công viên" secondary onPress={leave}/>
-  </Panel></View>}
-  {phase==='impact'&&<View pointerEvents="none" style={[s.overlay,{backgroundColor:hud.status==='failed'?'#6B25288C':'#14563A66'}]}><Text style={s.countText}>{hud.status==='failed'?'Mất thăng bằng':'Về đích!'}</Text></View>}
-  {phase==='result'&&<View style={s.overlay}><Panel><Text style={{color:hud.status==='finished'?palette.green:palette.danger,fontWeight:'900'}}>{hud.status==='finished'?'HOÀN THÀNH':'THẤT BẠI'}</Text><Heading>{hud.status==='finished'?'★'.repeat(result.stars):reasonNames[hud.reason??'EJECT_SLIDE']}</Heading><Body>{hud.elapsed.toFixed(1)} giây · {Math.round(hud.peakSpeed*3.6)} km/h · cân bằng {Math.round(result.balanceScore)}%</Body>{saveNotice!==''&&<Body>{saveNotice}</Body>}{hud.routes.length>0&&<Body>Hướng đã chọn: {hud.routes.map(r=>r==='left'?'trái':'phải').join(' → ')}</Body>}<Action title="Chơi lại" onPress={retry}/>{hud.status==='finished'&&next&&unlocked(next.id,records)&&<Action title={'Tiếp theo · '+next.name} onPress={()=>router.replace({pathname:'/ride/[id]',params:{id:next.id}})}/>}<Action title="Về công viên" secondary onPress={leave}/></Panel></View>}
+  {playing&&<View pointerEvents="none" style={{position:'absolute',alignItems:'center',left:0,right:0,bottom:insets.bottom+(mode==='touch'?185:94)}}><Image source={level.family==='rail'||level.family==='fall'?require('../../assets/prototype/coaster.webp'):level.family==='raft'?require('../../assets/prototype/raft.webp'):require('../../assets/prototype/feet.webp')} resizeMode="contain" style={{width:140,height:86,transform:[{translateX:Math.max(-25,Math.min(25,corrective*12))}]}}/></View>}
+  {phase==='ride'&&hud.warning&&<Vignette/>}
+  <TopBar top={insets.top+10} levelId={level.id} name={level.name} progress={hud.s/level.lengthM} speedKmh={Math.round(hud.v*3.6)} distanceM={Math.floor(hud.s)} lengthM={level.lengthM} onPause={playing?()=>pause():undefined}/>
+  {playing&&<View pointerEvents="none" style={[s.hint,{bottom:insets.bottom+(mode==='touch'?116:30)}]}><Hint text={hint} warning={hud.warning}/><BalanceMeter value={meter} risk={hud.risk} warning={hud.warning}/></View>}
+  {phase==='ride'&&mode==='touch'&&<TouchPad bottom={insets.bottom+18} onPressIn={dir=>{latest.current.touch.current=dir}} onPressOut={dir=>{if(latest.current.touch.current===dir)latest.current.touch.current=0}}/>}
+  {phase==='countdown'&&<Countdown value={count}/>}
+  {prepare&&<View style={s.overlay}><ScrollView contentContainerStyle={s.overlayScroll}><Card style={{gap:spacing.md}}><Label>{level.id} · {phase==='pause'?'TẠM DỪNG':'SẴN SÀNG'}</Label><Heading>{level.name}</Heading><Body>{descriptions[level.id]}</Body>{notice!==''&&<View style={s.noticeRow}><Icon name="information-circle" size={20} color={colors.warn}/><Text style={s.notice}>{notice}</Text></View>}
+   {mode==='tilt'?<><View style={s.noticeRow}><Icon name={motion.calibrated?'checkmark-circle':'phone-portrait'} size={22} color={motion.calibrated?colors.green:colors.accent}/><Text style={s.status}>{tiltStatus}</Text></View><Button title={motion.calibrated?'Hiệu chỉnh lại':'Hiệu chỉnh'} icon="locate" disabled={!motion.stable} onPress={()=>{if(!motion.calibrate())setNotice('Giữ máy yên rồi thử lại.');else setNotice('Đã hiệu chỉnh thành công.')}}/><Button title="Dùng nút chạm" icon="hand-left" secondary onPress={chooseTouch}/></>:<View style={s.noticeRow}><Icon name="hand-left" size={22} color={colors.accent}/><Text style={s.status}>Nhấn giữ trái hoặc phải, thả để về giữa.</Text></View>}
+   <Button title={phase==='pause'?'Tiếp tục':'Bắt đầu'} icon="play" disabled={!active||(mode==='tilt'&&!motion.calibrated)} onPress={start}/>{phase==='pause'&&<Button title="Chơi lại từ đầu" icon="refresh" secondary onPress={retry}/>}<Button title="Về công viên" icon="home" secondary onPress={leave}/>
+  </Card></ScrollView></View>}
+  {phase==='impact'&&<View pointerEvents="none" style={[s.impact,{backgroundColor:hud.status==='failed'?'#6B25288C':'#14563A66'}]}><Text style={s.impactText}>{hud.status==='failed'?'Mất thăng bằng':'Về đích!'}</Text></View>}
+  {phase==='result'&&<Result finished={hud.status==='finished'} stars={result.stars} time={hud.elapsed} peakKmh={Math.round(hud.peakSpeed*3.6)} balance={result.balanceScore} reason={reasonNames[hud.reason??'EJECT_SLIDE']} routes={hud.routes.map(r=>r==='left'?'trái':'phải').join(' → ')} saveNotice={saveNotice} comfort={settings.comfort} nextTitle={next?'Tiếp theo · '+next.name:undefined} onRetry={retry} onNext={hud.status==='finished'&&next&&unlocked(next.id,records)?()=>router.replace({pathname:'/ride/[id]',params:{id:next.id}}):undefined} onLeave={leave}/>}
  </View>
 }
-const s=StyleSheet.create({root:{flex:1,backgroundColor:palette.bg},hud:{position:'absolute',left:16,right:16,gap:7,padding:12,borderRadius:16,backgroundColor:'#08283BDB'},hudRow:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8},label:{color:'#FFFFFF',fontWeight:'700',fontSize:14,flexShrink:1},pause:{minWidth:48,minHeight:48,borderRadius:12,alignItems:'center',justifyContent:'center',backgroundColor:'#315768'},bar:{height:6,borderRadius:3,backgroundColor:'#4A6875',overflow:'hidden'},fill:{height:6,backgroundColor:palette.accent,borderRadius:3},hint:{position:'absolute',left:16,right:16,borderRadius:14,padding:12,gap:8},controls:{position:'absolute',left:16,right:16,flexDirection:'row',gap:16},control:{flex:1,height:80,backgroundColor:'#0E3F55DD',borderRadius:20,alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:'#86D6DE'},controlText:{fontSize:36,fontWeight:'900',color:'#FFF'},overlay:{position:'absolute',top:0,bottom:0,left:0,right:0,backgroundColor:'#05202CD9',justifyContent:'center',padding:24},count:{position:'absolute',top:0,bottom:0,left:0,right:0,alignItems:'center',justifyContent:'center'},countText:{fontSize:36,fontWeight:'900',color:'#FFF',textAlign:'center'}});
+const s=StyleSheet.create({
+ root:{flex:1,backgroundColor:colors.bg},
+ hint:{position:'absolute',left:spacing.lg,right:spacing.lg,gap:spacing.sm},
+ overlay:{position:'absolute',top:0,bottom:0,left:0,right:0,backgroundColor:colors.scrim},
+ overlayScroll:{flexGrow:1,justifyContent:'center',padding:spacing.xl},
+ noticeRow:{flexDirection:'row',alignItems:'center',gap:spacing.sm},
+ notice:{...typography.body,color:colors.warn,flex:1},
+ status:{...typography.body,color:colors.text,flex:1},
+ impact:{position:'absolute',top:0,bottom:0,left:0,right:0,alignItems:'center',justifyContent:'center'},
+ impactText:{...typography.display,color:colors.text,textAlign:'center'},
+});
