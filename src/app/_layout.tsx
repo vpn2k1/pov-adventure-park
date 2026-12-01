@@ -11,11 +11,17 @@ import { queryClient } from '@/stores/progress';
 import { migrateLegacy } from '@/stores/storage';
 import { palette } from '@/components/ui';
 import { fonts } from '@/theme';
+import { useT } from '@/i18n';
 export default function Layout(){
  const [ready,setReady]=useState(false);
  const [fontsLoaded,fontError]=useFonts({[fonts.regular]:Fredoka_400Regular,[fonts.semi]:Fredoka_600SemiBold,[fonts.bold]:Fredoka_700Bold});
  useEffect(()=>{void migrateLegacy().finally(()=>setReady(true))},[]);
  // Lỗi nạp font không được chặn app: rơi về font hệ thống.
  if(!ready||(!fontsLoaded&&!fontError))return <View style={{flex:1,backgroundColor:palette.bg,justifyContent:'center'}}><ActivityIndicator color={palette.accent}/></View>;
- return <QueryClientProvider client={queryClient}><StatusBar style="light"/><Stack screenOptions={{headerStyle:{backgroundColor:palette.bg},headerTintColor:palette.text,headerTitleStyle:{fontFamily:fonts.bold},contentStyle:{backgroundColor:palette.bg}}}><Stack.Screen name="index" options={{headerShown:false}}/><Stack.Screen name="park" options={{title:'Công viên'}}/><Stack.Screen name="settings" options={{title:'Cài đặt'}}/><Stack.Screen name="ride/[id]" options={{headerShown:false,gestureEnabled:false,animation:'none'}}/></Stack></QueryClientProvider>;
+ return <QueryClientProvider client={queryClient}><AppStack/></QueryClientProvider>;
+}
+// Cần nằm trong QueryClientProvider vì useT đọc cài đặt ngôn ngữ.
+function AppStack(){
+ const t=useT();
+ return <><StatusBar style="light"/><Stack screenOptions={{headerStyle:{backgroundColor:palette.bg},headerTintColor:palette.text,headerTitleStyle:{fontFamily:fonts.bold},contentStyle:{backgroundColor:palette.bg}}}><Stack.Screen name="index" options={{headerShown:false}}/><Stack.Screen name="park" options={{title:t('nav.park')}}/><Stack.Screen name="settings" options={{title:t('nav.settings')}}/><Stack.Screen name="ride/[id]" options={{headerShown:false,gestureEnabled:false,animation:'none'}}/></Stack></>;
 }

@@ -4,10 +4,11 @@ import { ScrollView,StyleSheet,Text,View } from 'react-native';
 import { Body,Button,Card,Icon,StarRow,styles } from '@/components/ui';
 import { HeroBg } from '@/components/hero-bg';
 import { levels } from '@/domain/levels';
+import { useT,type Key } from '@/i18n';
 import { unlocked,useProgress } from '@/stores/progress';
 import { colors,familyIcons,radius,spacing,typography } from '@/theme';
 export default function Home(){
- const {records,notice}=useProgress();const next=levels.find(l=>unlocked(l.id,records)&&!records[l.id])??levels[0];
+ const t=useT(),{records,notice}=useProgress();const next=levels.find(l=>unlocked(l.id,records)&&!records[l.id])??levels[0];
  const done=Object.keys(records).length,stars=Object.values(records).reduce((a,r)=>a+r.stars,0);
  return <View style={styles.screen}>
   {/* hero-bg */}<HeroBg/>
@@ -15,20 +16,20 @@ export default function Home(){
    <View style={s.hero}>
     <View style={s.icons}>{(['slide','raft','rail','ice','fall'] as const).map(f=><View key={f} style={s.iconDot}><Icon name={familyIcons[f]} size={22} color={colors.accent}/></View>)}</View>
     <Text style={s.kicker}>POV • 2.5D</Text><Text accessibilityRole="header" style={s.title}>ADVENTURE{'\n'}PARK</Text>
-    <Body>Nghiêng máy. Giữ thăng bằng. Chinh phục công viên.</Body>
+    <Body>{t('home.tagline')}</Body>
    </View>
    <Card>
-    <View style={s.row}><Icon name="trophy" size={24} color={colors.gold}/><Text style={s.cardTitle}>Hành trình của bạn</Text></View>
-    <View style={[s.row,{justifyContent:'space-between'}]}><Body>{done} / {levels.length} trò đã chinh phục</Body><StarRow stars={Math.min(3,Math.round(stars/Math.max(1,done)))} size={18}/></View>
-    <View accessible accessibilityLabel={`Đã hoàn thành ${done} trên ${levels.length}`} style={s.bar}><View style={[s.fill,{width:(done/levels.length*100)+'%' as `${number}%`}]}/></View>
-    {notice!==''&&<Body>{notice}</Body>}
+    <View style={s.row}><Icon name="trophy" size={24} color={colors.gold}/><Text style={s.cardTitle}>{t('home.journey')}</Text></View>
+    <View style={[s.row,{justifyContent:'space-between'}]}><Body>{t('home.progress',{done,total:levels.length})}</Body><StarRow stars={Math.min(3,Math.round(stars/Math.max(1,done)))} size={18}/></View>
+    <View accessible accessibilityLabel={t('home.progressA11y',{done,total:levels.length})} style={s.bar}><View style={[s.fill,{width:(done/levels.length*100)+'%' as `${number}%`}]}/></View>
+    {notice!==''&&<Body>{t(notice)}</Body>}
    </Card>
    <View style={{gap:spacing.md}}>
-    <Button title={'Tiếp tục · '+next.name} icon="play" onPress={()=>router.push({pathname:'/ride/[id]',params:{id:next.id}})}/>
-    <Button title="Chọn trò chơi" icon="map" secondary onPress={()=>router.push('/park')}/>
-    <Button title="Cài đặt" icon="settings" secondary onPress={()=>router.push('/settings')}/>
+    <Button title={t('home.continue',{name:t(`level.${next.id}.name` as Key)})} icon="play" onPress={()=>router.push({pathname:'/ride/[id]',params:{id:next.id}})}/>
+    <Button title={t('home.choose')} icon="map" secondary onPress={()=>router.push('/park')}/>
+    <Button title={t('nav.settings')} icon="settings" secondary onPress={()=>router.push('/settings')}/>
    </View>
-   <Text style={s.foot}>Prototype • Nên chơi khi ngồi yên. Dừng nếu chóng mặt.</Text>
+   <Text style={s.foot}>{t('home.foot')}</Text>
   </ScrollView></SafeAreaView>
  </View>
 }

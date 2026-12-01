@@ -1,12 +1,14 @@
 import { memo } from 'react';
 import { useEffect,useRef,useState } from 'react';
 import { Animated,StyleSheet,View } from 'react-native';
+import { useT } from '@/i18n';
 import { Icon } from '@/components/ui';
 import { colors,radius,spacing } from '@/theme';
 
 const NEEDLE=6,SAFE=0.7; // vùng an toàn = risk < 0.7, trùng ngưỡng WARNING của engine
 /** value: -1..1 = x/halfWidth (slide/raft/ice) hoặc balance/balanceLimit (rail/fall). Mũi tên nhấp nháy chỉ hướng sửa (ngược dấu value). */
 function BalanceMeterImpl({value,risk,warning}:{value:number;risk:number;warning:boolean}){
+ const t=useT();
  const [width,setWidth]=useState(0);
  const x=useRef(new Animated.Value(0)).current,pulse=useRef(new Animated.Value(0)).current;
  const v=Math.max(-1,Math.min(1,Number.isFinite(value)?value:0));
@@ -21,7 +23,7 @@ function BalanceMeterImpl({value,risk,warning}:{value:number;risk:number;warning
   const on=warning&&(dir<0?v>0:v<0);
   return <Animated.View style={{opacity:on?pulse.interpolate({inputRange:[0,1],outputRange:[.55,1]}):.3,transform:[{scale:on?pulse.interpolate({inputRange:[0,1],outputRange:[1,1.35]}):1}]}}><Icon name={dir<0?'arrow-back':'arrow-forward'} size={30} color={on?colors.warn:colors.text}/></Animated.View>
  };
- return <View accessible accessibilityLabel={hot?'Cân bằng nguy hiểm':'Cân bằng ổn định'} style={s.row}>
+ return <View accessible accessibilityLabel={t(hot?'hud.balanceDanger':'hud.balanceOk')} style={s.row}>
   {arrow(-1)}
   <View style={s.track} onLayout={e=>setWidth(e.nativeEvent.layout.width)}>
    <View style={[s.zone,{left:0,width:`${(1-SAFE)/2*100}%`,backgroundColor:'#FF8C8566'}]}/>

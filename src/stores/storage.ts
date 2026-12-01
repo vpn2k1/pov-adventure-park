@@ -2,9 +2,10 @@ import { createMMKV } from 'react-native-mmkv';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { levels } from '@/domain/levels';
 import { parseSnapshot,serialize,type Snapshot } from '@/domain/progress';
+import type { Key } from '@/i18n/locales';
 const KEY='pov-park-v1',ids=levels.map(l=>l.id);
 const mmkv=createMMKV({id:'pov-park'});
-export type State=Snapshot&{notice:string};
+export type State=Snapshot&{notice:Key|''};
 let readOnly=false;
 const backup=(raw:string|undefined)=>{if(raw!==undefined&&mmkv.getString(KEY+'.bak')===undefined)mmkv.set(KEY+'.bak',raw)};
 /** Đồng bộ (MMKV): không cần màn hình chờ hydrate. */

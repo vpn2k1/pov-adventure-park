@@ -1,20 +1,22 @@
 import { memo } from 'react';
 import { Pressable,StyleSheet,Text,View } from 'react-native';
+import { useT } from '@/i18n';
 import { Icon } from '@/components/ui';
 import { colors,minTouch,radius,spacing,typography } from '@/theme';
 
 function TopBarImpl({top,levelId,name,progress,speedKmh,distanceM,lengthM,onPause}:{top:number;levelId:string;name:string;progress:number;speedKmh:number;distanceM:number;lengthM:number;onPause?:()=>void}){
+ const t=useT();
  const pct=`${Math.round(Math.min(1,Math.max(0,progress))*100)}%` as `${number}%`;
  return <View pointerEvents="box-none" style={[s.wrap,{top}]}>
   <View style={s.row}>
    <View style={s.pill}><Text style={s.pillId}>{levelId}</Text><Text numberOfLines={1} style={s.pillName}>{name}</Text></View>
-   {onPause&&<Pressable accessibilityRole="button" accessibilityLabel="Tạm dừng" onPress={onPause} style={({pressed})=>[s.pause,pressed&&{backgroundColor:colors.border}]}><Icon name="pause" size={26}/></Pressable>}
+   {onPause&&<Pressable accessibilityRole="button" accessibilityLabel={t('hud.pause')} onPress={onPause} style={({pressed})=>[s.pause,pressed&&{backgroundColor:colors.border}]}><Icon name="pause" size={26}/></Pressable>}
   </View>
   <View pointerEvents="none" style={s.stats}>
    <View style={s.speed}><Text style={s.speedNum}>{speedKmh}</Text><Text style={s.speedUnit}>km/h</Text></View>
    <View style={s.progress}>
     <Text style={s.dist}>{distanceM}/{lengthM} m</Text>
-    <View accessible accessibilityLabel={`Tiến độ ${pct}`} style={s.barRow}><View style={s.bar}><View style={[s.fill,{width:pct}]}/></View><Icon name="flag" size={18} color={colors.gold}/></View>
+    <View accessible accessibilityLabel={t('hud.progress',{pct})} style={s.barRow}><View style={s.bar}><View style={[s.fill,{width:pct}]}/></View><Icon name="flag" size={18} color={colors.gold}/></View>
    </View>
   </View>
  </View>

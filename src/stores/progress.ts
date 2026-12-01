@@ -12,7 +12,7 @@ function usePersist<V>(next:(cur:State,v:V)=>Snapshot|null){
  const qc=useQueryClient();
  return useMutation({
   mutationFn:async(v:V)=>{const cur=qc.getQueryData<State>(KEY)??loadSnapshot(),s=next(cur,v);if(!s)return;writeSnapshot(s);qc.setQueryData<State>(KEY,{...s,notice:''})},
-  onError:e=>qc.setQueryData<State>(KEY,c=>c&&{...c,notice:e.message==='NEWER_VERSION'?'Không lưu được: dữ liệu thuộc phiên bản mới hơn.':'Không lưu được dữ liệu. Hãy thử lại.'}),
+  onError:e=>qc.setQueryData<State>(KEY,c=>c&&{...c,notice:e.message==='NEWER_VERSION'?'notice.saveNewer':'notice.saveFailed'}),
  });
 }
 export const useSaveSettings=()=>usePersist<Settings>((c,s)=>({settings:settingsSchema.parse(s),records:c.records}));

@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
 import type { Ionicons } from '@expo/vector-icons';
+import type { Key } from '@/i18n/locales';
 import type { Family } from '../../reference-engine/src/engine';
 import catalog from '../../levels/catalog.json';
 
@@ -48,7 +49,8 @@ export const worldGradients: Record<World, Gradient> = {
   theme: ['#E8604C', '#A8287A'],
   mountain: ['#6F89B5', '#3B4D79'],
 };
-export const worldNames: Record<World, string> = { water: 'Vương quốc nước', theme: 'Công viên giải trí', mountain: 'Núi tuyết' };
+/** Khoá i18n tên world; dịch ở nơi gọi (theme không phải hook). */
+export const worldKeys = { water: 'world.water', theme: 'world.theme', mountain: 'world.mountain' } as const satisfies Record<World, Key>;
 export const familyIcons: Record<Family, IconName> = { slide: 'water', rail: 'train', raft: 'boat', ice: 'snow', fall: 'arrow-down-circle' };
 
 const worldById = new Map<string, World>(catalog.levels.map(l => [l.id, l.world as World] as const));

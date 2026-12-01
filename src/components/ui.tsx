@@ -2,6 +2,7 @@ import { useRef,type ReactNode } from 'react';
 import { Animated,Pressable,StyleSheet,Text,View,type StyleProp,type ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
+import { useT } from '@/i18n';
 import { buttonGradients,colors,minTouch,radius,shadows,spacing,typography,type IconName } from '@/theme';
 
 /** Alias giữ tương thích mã cũ; token mới nằm ở '@/theme'. */
@@ -37,7 +38,8 @@ export function Body({children}:{children:ReactNode}){return <Text style={s.body
 export function Label({children,color=colors.accent}:{children:ReactNode;color?:string}){return <Text style={[typography.label,{color,letterSpacing:1.2}]}>{children}</Text>}
 
 export function StarRow({stars,max=3,size=20}:{stars:number;max?:number;size?:number}){
- return <View accessible accessibilityLabel={`${stars} trên ${max} sao`} style={{flexDirection:'row',gap:2}}>
+ const t=useT();
+ return <View accessible accessibilityLabel={t('a11y.stars',{stars,max})} style={{flexDirection:'row',gap:2}}>
   {Array.from({length:max},(_,i)=><Ionicons key={i} name={i<stars?'star':'star-outline'} size={size} color={i<stars?colors.gold:colors.border}/>)}
  </View>
 }
@@ -45,10 +47,10 @@ export function StarRow({stars,max=3,size=20}:{stars:number;max?:number;size?:nu
 const decimalsOf=(step:number)=>(String(step).split('.')[1]??'').length;
 /** Bộ chỉnh −/+; luôn kẹp trong [min,max] và làm tròn theo step nên không thể nhập giá trị sai. */
 export function Stepper({label,value,min,max,step,onChange,format=String}:{label:string;value:number;min:number;max:number;step:number;onChange:(v:number)=>void;format?:(v:number)=>string}){
- const d=decimalsOf(step);
+ const t=useT(),d=decimalsOf(step);
  const set=(v:number)=>onChange(Math.min(max,Math.max(min,Number((Math.round(v/step)*step).toFixed(d)))));
  const safe=Number.isFinite(value)?value:min;
- const btn=(sign:-1|1)=>{const off=sign<0?safe<=min:safe>=max;return <Pressable accessibilityRole="button" accessibilityLabel={`${sign<0?'Giảm':'Tăng'} ${label}`} accessibilityState={{disabled:off}} disabled={off} onPress={()=>set(safe+sign*step)} style={({pressed})=>[s.stepBtn,off&&{opacity:.4},pressed&&{backgroundColor:colors.border}]}><Icon name={sign<0?'remove':'add'} size={24}/></Pressable>};
+ const btn=(sign:-1|1)=>{const off=sign<0?safe<=min:safe>=max;return <Pressable accessibilityRole="button" accessibilityLabel={t(sign<0?'a11y.decrease':'a11y.increase',{label})} accessibilityState={{disabled:off}} disabled={off} onPress={()=>set(safe+sign*step)} style={({pressed})=>[s.stepBtn,off&&{opacity:.4},pressed&&{backgroundColor:colors.border}]}><Icon name={sign<0?'remove':'add'} size={24}/></Pressable>};
  return <View style={s.stepper}>
   <Text style={[typography.body,{color:colors.text,flex:1}]}>{label}</Text>
   {btn(-1)}<Text accessibilityLabel={`${label}: ${format(safe)}`} style={s.stepValue}>{format(safe)}</Text>{btn(1)}
