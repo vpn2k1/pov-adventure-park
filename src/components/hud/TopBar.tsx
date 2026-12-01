@@ -1,8 +1,9 @@
+import { memo } from 'react';
 import { Pressable,StyleSheet,Text,View } from 'react-native';
 import { Icon } from '@/components/ui';
 import { colors,minTouch,radius,spacing,typography } from '@/theme';
 
-export function TopBar({top,levelId,name,progress,speedKmh,distanceM,lengthM,onPause}:{top:number;levelId:string;name:string;progress:number;speedKmh:number;distanceM:number;lengthM:number;onPause?:()=>void}){
+function TopBarImpl({top,levelId,name,progress,speedKmh,distanceM,lengthM,onPause}:{top:number;levelId:string;name:string;progress:number;speedKmh:number;distanceM:number;lengthM:number;onPause?:()=>void}){
  const pct=`${Math.round(Math.min(1,Math.max(0,progress))*100)}%` as `${number}%`;
  return <View pointerEvents="box-none" style={[s.wrap,{top}]}>
   <View style={s.row}>
@@ -35,3 +36,4 @@ const s=StyleSheet.create({
  bar:{flex:1,height:8,borderRadius:4,backgroundColor:'#4A6875',overflow:'hidden'},
  fill:{height:8,borderRadius:4,backgroundColor:colors.accent},
 });
+export const TopBar=memo(TopBarImpl);

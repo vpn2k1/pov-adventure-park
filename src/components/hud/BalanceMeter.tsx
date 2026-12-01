@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useEffect,useRef,useState } from 'react';
 import { Animated,StyleSheet,View } from 'react-native';
 import { Icon } from '@/components/ui';
@@ -5,7 +6,7 @@ import { colors,radius,spacing } from '@/theme';
 
 const NEEDLE=6,SAFE=0.7; // vùng an toàn = risk < 0.7, trùng ngưỡng WARNING của engine
 /** value: -1..1 = x/halfWidth (slide/raft/ice) hoặc balance/balanceLimit (rail/fall). Mũi tên nhấp nháy chỉ hướng sửa (ngược dấu value). */
-export function BalanceMeter({value,risk,warning}:{value:number;risk:number;warning:boolean}){
+function BalanceMeterImpl({value,risk,warning}:{value:number;risk:number;warning:boolean}){
  const [width,setWidth]=useState(0);
  const x=useRef(new Animated.Value(0)).current,pulse=useRef(new Animated.Value(0)).current;
  const v=Math.max(-1,Math.min(1,Number.isFinite(value)?value:0));
@@ -39,3 +40,4 @@ const s=StyleSheet.create({
  center:{position:'absolute',left:'50%',width:1,top:3,bottom:3,backgroundColor:'#FFFFFF55'},
  needle:{position:'absolute',left:'50%',marginLeft:-NEEDLE/2,width:NEEDLE,top:1,bottom:1,borderRadius:NEEDLE/2,borderWidth:1,borderColor:'#FFFFFFCC'},
 });
+export const BalanceMeter=memo(BalanceMeterImpl);

@@ -16,7 +16,7 @@ export function Driver(props:RideProps&{path:Path}){
   const s=props.session.current,dt=Math.min(.1,delta);
   if(!s.paused&&s.state.status==='riding'){
    const u=props.read(dt);if(u===null){s.paused=true;s.acc=0;props.onLost();}
-   else{const e=advance(level,s,dt,u);if(e.length)props.onEvents(e);hud.current+=dt;if(hud.current>=.1||e.length){hud.current=0;props.onHud({...s.state,routes:[...s.state.routes]});}}
+   else{const e=advance(level,s,dt,u);if(e.length)props.onEvents(e);hud.current+=dt;if(hud.current>=.2||e.length){hud.current=0;props.onHud({...s.state,routes:[...s.state.routes]});}}
   }
   const a=s.state,f=path.at(a.s),next=path.at(Math.min(level.lengthM,a.s+Math.max(2,Math.min(6,a.v*.5))));
   const rail=level.family==='rail'||level.family==='fall',w=level.params.halfWidth;
