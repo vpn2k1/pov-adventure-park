@@ -5,7 +5,7 @@ Mã nguồn prototype, chưa xác minh native. Dùng Expo SDK 58 / RN 0.88 / R3F
 |---|---|---|
 | P0 | Cấu hình Expo, GL, sensor, touch, hướng dẫn setup | CI install/doctor PASS; OPEN: Android thật, sign, FPS |
 | P1 | Engine TS, 12 level, fixed timestep, procedural path + U/rail geometry, HUD, thất bại | 14/14 core tests PASS; renderer chưa test trên thiết bị |
-| P2 | Home, park, ride, pause, calibrate, settings RHF/Zod, Zustand/AsyncStorage, retry, next, cue audio/haptic, comfort | Typecheck và Android export PASS; OPEN: E2E, persistence error/retry |
+| P2 | Home, park, ride, pause, calibrate, settings RHF/Zod, Zustand/AsyncStorage, retry, next, cue audio/haptic, comfort | Typecheck và Android export PASS; OPEN: E2E, persistence error/retry (đã thêm notice Home, sao lưu `pov-park-v1.bak`, nút Thử lại GL; chưa chạy trên thiết bị) |
 | P3 | L01–L03 dùng rule riêng và chung scene | OPEN: playtest và device profiling |
 | P4 | 12 rule config có thể chọn sau unlock; rock/gate/landing events | PARTIAL: split gates là marker, chưa có geometry nhánh thật; L11 chưa lộn đứng, L10 mô phỏng dốc; không có checkpoint/editor |
 | P5 | UI theme, warning text, giảm roll, 3 cue tổng hợp, 3 sprite POV preview | OPEN: toàn bộ asset gốc, artwork, loop audio, VI/EN, device matrix |
@@ -14,7 +14,7 @@ Mã nguồn prototype, chưa xác minh native. Dùng Expo SDK 58 / RN 0.88 / R3F
 ## Feature trace (Spec → Plan → Code → Review → Test)
 - F01 (tilt/pause): specs 03/04, P0/P1 → use-motion-input, session, ride → clamp/stale/background review → cần Android/iOS sign/stale tests.
 - F02 (rules): specs 02/03, P1/P3/P4 → reference-engine + levels → code review terminal single-fire; test engine 10/10 trên bản gốc trước import, CI cần chạy lại GitHub.
-- F03 (render): specs 04/08 → path, ride-scene → geometry procedural review; GL/FPS chưa xác minh.
+- F03 (render): specs 04/08 → path, ride-scene → geometry procedural review; GL/FPS chưa xác minh. Tà vẹt ray gộp thành 1 InstancedMesh (giảm draw call, chưa đo); màu trời L08 chuyển sang dữ liệu `skies` trong src/domain/levels.ts.
 - F04 (settings): specs 05/07 → game-store, settings → zod input và save; test native pending.
 - F05 (progress): specs 05/07 → records + unlock + reset; kết quả lưu stars và bestTime, không lưu raw sensor; test restart pending.
 - F06 (navigation): specs 05 → router stack + guards, kết quả overlay thay route riêng ở prototype; E2E pending.

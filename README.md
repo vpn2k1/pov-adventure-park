@@ -36,11 +36,10 @@ Repository chứa **Expo prototype có mã nguồn thực thi**, 12 cấu hình 
 3. Kiểm tra engine, typecheck, CI và nghiệm thu L01 trên thiết bị thật trước khi polish 12 level.
 4. Import bộ asset gốc nếu có; prototype đã có 3 sprite WebP preview và 3 âm cue WAV.
 
-## Asset pack tích hợp
-- `assets/`: textures WebP, sprites, backgrounds, GLB, WAV, thumbnails, paths và branding.
-- `level-assets.json`: bảng ánh xạ 12 level; `manifest.json`: inventory và SHA-256.
+## Asset hiện có
+- `assets/prototype/`: 3 sprite WebP POV preview (`feet`, `raft`, `coaster`) và 3 WAV cue (`cue`, `impact`, `finish`).
 - `docs/assets/README.md` và `docs/assets/QA.md`: hướng dẫn tích hợp và giới hạn asset.
-- `preview.webp`: ảnh xem trước asset.
+- **Chưa có trong repo**: bộ asset gốc (textures, GLB, thumbnails…), `level-assets.json`, `manifest.json`, `preview.webp`. Các file này nằm trong asset pack ngoài repo; xem mục Import asset gốc bên dưới.
 
 Repository hiện có mã Expo prototype; native build và thiết bị thật chưa được xác minh. Giữ các đường dẫn asset tại root khi tích hợp app.
 
