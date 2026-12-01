@@ -1,0 +1,5 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const {mulberry32,scatter}=require('../dist/core/src/domain/scatter.js');
+test('mulberry32 is deterministic and in [0,1)',()=>{const a=mulberry32(7),b=mulberry32(7);for(let i=0;i<100;i++){const x=a();assert.equal(x,b());assert.ok(x>=0&&x<1);}assert.notEqual(mulberry32(7)(),mulberry32(8)());});
+test('scatter: same seed same layout, different seed differs',()=>{assert.deepEqual(scatter(50,300,42,4,20),scatter(50,300,42,4,20));assert.notDeepEqual(scatter(50,300,42,4,20),scatter(50,300,43,4,20));});
+test('scatter: bounds, count and no NaN',()=>{const items=scatter(200,420,1234,5,25);assert.equal(items.length,200);for(const it of items){assert.ok(Object.values(it).every(Number.isFinite));assert.ok(it.s>=0&&it.s<=420);assert.ok(it.offset>=5&&it.offset<=25);assert.ok(it.side===-1||it.side===1);assert.ok(it.scale>0);assert.ok(it.rot>=0&&it.rot<Math.PI*2);assert.ok(Number.isInteger(it.kind)&&it.kind>=0&&it.kind<3);}assert.deepEqual(scatter(0,100,1,1,2),[]);});
