@@ -4,7 +4,7 @@
   "name": "Sky Coaster",
   "family": "rail",
   "difficulty": 3,
-  "lengthM": 320,
+  "lengthM": 370,
   "startSpeed": 5,
   "minSpeed": 4,
   "maxSpeed": 12,
@@ -22,7 +22,7 @@
   "segments": [
     {
       "startM": 0,
-      "endM": 58,
+      "endM": 67,
       "curvature": 0,
       "slopeDeg": 5,
       "bankDeg": 0,
@@ -30,8 +30,8 @@
       "closed": false
     },
     {
-      "startM": 58,
-      "endM": 134,
+      "startM": 67,
+      "endM": 155,
       "curvature": 0.039,
       "slopeDeg": 8,
       "bankDeg": 7.02,
@@ -39,8 +39,8 @@
       "closed": false
     },
     {
-      "startM": 134,
-      "endM": 198,
+      "startM": 155,
+      "endM": 229,
       "curvature": -0.039,
       "slopeDeg": 4,
       "bankDeg": -7.02,
@@ -48,8 +48,8 @@
       "closed": false
     },
     {
-      "startM": 198,
-      "endM": 269,
+      "startM": 229,
+      "endM": 311,
       "curvature": 0.029,
       "slopeDeg": 7,
       "bankDeg": 5.22,
@@ -57,8 +57,8 @@
       "closed": false
     },
     {
-      "startM": 269,
-      "endM": 320,
+      "startM": 311,
+      "endM": 370,
       "curvature": 0,
       "slopeDeg": 1,
       "bankDeg": 0,

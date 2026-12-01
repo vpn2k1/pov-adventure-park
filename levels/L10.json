@@ -4,7 +4,7 @@
   "name": "Drop Tower",
   "family": "fall",
   "difficulty": 4,
-  "lengthM": 160,
+  "lengthM": 270,
   "startSpeed": 3,
   "minSpeed": 2,
   "maxSpeed": 16,
@@ -22,7 +22,7 @@
   "segments": [
     {
       "startM": 0,
-      "endM": 29,
+      "endM": 59,
       "curvature": 0,
       "slopeDeg": 0,
       "bankDeg": 0,
@@ -30,8 +30,8 @@
       "closed": false
     },
     {
-      "startM": 29,
-      "endM": 67,
+      "startM": 59,
+      "endM": 97,
       "curvature": 0,
       "slopeDeg": 65,
       "bankDeg": 0,
@@ -39,8 +39,8 @@
       "closed": false
     },
     {
-      "startM": 67,
-      "endM": 99,
+      "startM": 97,
+      "endM": 129,
       "curvature": 0,
       "slopeDeg": 80,
       "bankDeg": 0,
@@ -48,8 +48,8 @@
       "closed": false
     },
     {
-      "startM": 99,
-      "endM": 134,
+      "startM": 129,
+      "endM": 164,
       "curvature": 0,
       "slopeDeg": 35,
       "bankDeg": 0,
@@ -57,8 +57,8 @@
       "closed": false
     },
     {
-      "startM": 134,
-      "endM": 160,
+      "startM": 164,
+      "endM": 270,
       "curvature": 0,
       "slopeDeg": 0,
       "bankDeg": 0,
@@ -70,7 +70,7 @@
     {
       "id": "landing",
       "kind": "landing",
-      "atM": 157,
+      "atM": 258,
       "maxAbsBalance": 0.35
     }
   ]

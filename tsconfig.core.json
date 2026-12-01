@@ -6,6 +6,7 @@
     "outDir": "dist/core",
     "rootDir": ".",
     "noEmitOnError": true,
+    "types": [],
     "moduleResolution": "Node16"
   },
   "include": [

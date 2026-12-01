@@ -4,7 +4,7 @@
   "name": "Ice Dash",
   "family": "ice",
   "difficulty": 3,
-  "lengthM": 250,
+  "lengthM": 356,
   "startSpeed": 4,
   "minSpeed": 3.5,
   "maxSpeed": 10,
@@ -22,7 +22,7 @@
   "segments": [
     {
       "startM": 0,
-      "endM": 45,
+      "endM": 64,
       "curvature": 0,
       "slopeDeg": 5,
       "bankDeg": 0,
@@ -30,8 +30,8 @@
       "closed": false
     },
     {
-      "startM": 45,
-      "endM": 105,
+      "startM": 64,
+      "endM": 150,
       "curvature": 0.039,
       "slopeDeg": 8,
       "bankDeg": 0,
@@ -39,8 +39,8 @@
       "closed": false
     },
     {
-      "startM": 105,
-      "endM": 155,
+      "startM": 150,
+      "endM": 221,
       "curvature": -0.039,
       "slopeDeg": 4,
       "bankDeg": 0,
@@ -48,8 +48,8 @@
       "closed": false
     },
     {
-      "startM": 155,
-      "endM": 210,
+      "startM": 221,
+      "endM": 299,
       "curvature": 0.029,
       "slopeDeg": 7,
       "bankDeg": 0,
@@ -57,8 +57,8 @@
       "closed": false
     },
     {
-      "startM": 210,
-      "endM": 250,
+      "startM": 299,
+      "endM": 356,
       "curvature": 0,
       "slopeDeg": 1,
       "bankDeg": 0,

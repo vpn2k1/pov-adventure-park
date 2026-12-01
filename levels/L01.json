@@ -4,7 +4,7 @@
   "name": "Aqua Starter",
   "family": "slide",
   "difficulty": 2,
-  "lengthM": 180,
+  "lengthM": 300,
   "startSpeed": 3.5,
   "minSpeed": 3,
   "maxSpeed": 7,
@@ -22,7 +22,7 @@
   "segments": [
     {
       "startM": 0,
-      "endM": 30,
+      "endM": 50,
       "curvature": 0,
       "slopeDeg": 5,
       "bankDeg": 0,
@@ -30,8 +30,8 @@
       "closed": false
     },
     {
-      "startM": 30,
-      "endM": 70,
+      "startM": 50,
+      "endM": 117,
       "curvature": 0.045,
       "slopeDeg": 8,
       "bankDeg": 0,
@@ -39,8 +39,8 @@
       "closed": false
     },
     {
-      "startM": 70,
-      "endM": 100,
+      "startM": 117,
+      "endM": 167,
       "curvature": 0,
       "slopeDeg": 4,
       "bankDeg": 0,
@@ -48,8 +48,8 @@
       "closed": false
     },
     {
-      "startM": 100,
-      "endM": 145,
+      "startM": 167,
+      "endM": 242,
       "curvature": -0.045,
       "slopeDeg": 7,
       "bankDeg": 0,
@@ -57,8 +57,8 @@
       "closed": false
     },
     {
-      "startM": 145,
-      "endM": 180,
+      "startM": 242,
+      "endM": 300,
       "curvature": 0,
       "slopeDeg": 1,
       "bankDeg": 0,

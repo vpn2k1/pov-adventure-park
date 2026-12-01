@@ -4,7 +4,7 @@
   "name": "Spiral Tunnel",
   "family": "slide",
   "difficulty": 3,
-  "lengthM": 230,
+  "lengthM": 303,
   "startSpeed": 3.5,
   "minSpeed": 3,
   "maxSpeed": 7,
@@ -22,7 +22,7 @@
   "segments": [
     {
       "startM": 0,
-      "endM": 41,
+      "endM": 54,
       "curvature": 0,
       "slopeDeg": 5,
       "bankDeg": 0,
@@ -30,8 +30,8 @@
       "closed": false
     },
     {
-      "startM": 41,
-      "endM": 97,
+      "startM": 54,
+      "endM": 128,
       "curvature": 0.039,
       "slopeDeg": 8,
       "bankDeg": 0,
@@ -39,8 +39,8 @@
       "closed": false
     },
     {
-      "startM": 97,
-      "endM": 143,
+      "startM": 128,
+      "endM": 188,
       "curvature": -0.039,
       "slopeDeg": 4,
       "bankDeg": 0,
@@ -48,8 +48,8 @@
       "closed": true
     },
     {
-      "startM": 143,
-      "endM": 193,
+      "startM": 188,
+      "endM": 254,
       "curvature": 0.029,
       "slopeDeg": 7,
       "bankDeg": 0,
@@ -57,8 +57,8 @@
       "closed": false
     },
     {
-      "startM": 193,
-      "endM": 230,
+      "startM": 254,
+      "endM": 303,
       "curvature": 0,
       "slopeDeg": 1,
       "bankDeg": 0,
