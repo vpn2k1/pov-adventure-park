@@ -53,3 +53,11 @@ export const familyIcons: Record<Family, IconName> = { slide: 'water', rail: 'tr
 
 const worldById = new Map<string, World>(catalog.levels.map(l => [l.id, l.world as World] as const));
 export const worldOf = (levelId: string): World => worldById.get(levelId) ?? 'water';
+
+/** Ảnh banner/hero render từ Blender (tools/blender/art.py). */
+export const worldArt: Record<World, number> = {
+  water: require('../../assets/art/water.webp'),
+  theme: require('../../assets/art/theme.webp'),
+  mountain: require('../../assets/art/mountain.webp'),
+};
+export const heroArt: number = require('../../assets/art/hero.webp');

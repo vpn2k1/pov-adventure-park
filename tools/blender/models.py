@@ -9,8 +9,8 @@ def legs():
         x=sx*.14
         m.add('cyl',SKIN,loc=(x,.42,.02),rot=(-86,0,sx*2),scale=(.15,.15,.78),top=.74,seg=10,bevel=.01)          # cẳng chân
         m.add('sphere',SKIN2,loc=(x,.2,.07),scale=(.17,.2,.15),bevel=.008)                                        # đầu gối
-        m.add('cyl',SHORTS,loc=(x,.08,.02),rot=(-86,0,0),scale=(.25,.25,.26),top=.95,seg=12,bevel=.012)         # ống quần
-        m.add('cyl',WHITE,loc=(x,.205,.03),rot=(-86,0,0),scale=(.255,.255,.03),seg=12)                              # viền trắng
+        m.add('cyl',SHORTS,loc=(x,.08,.02),rot=(-86,0,0),scale=(.2,.2,.24),top=.95,seg=12,bevel=.012)         # ống quần
+        m.add('cyl',WHITE,loc=(x,.205,.03),rot=(-86,0,0),scale=(.205,.205,.03),seg=12)                              # viền trắng
         m.add('sphere',SKIN,loc=(x,.8,.075),scale=(.13,.24,.1),bevel=.008)                                        # bàn chân
         for i in range(5):                                                                                          # ngón chân
             m.add('sphere',SKIN2,loc=(x+(i-2)*.032*(-sx if False else 1),.94-abs(i-2)*.012,.07),scale=(.035,.05,.035),u=6,v=4)

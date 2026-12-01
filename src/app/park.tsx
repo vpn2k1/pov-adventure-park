@@ -1,10 +1,10 @@
 import { router } from 'expo-router';
-import { Pressable,ScrollView,StyleSheet,Text,View } from 'react-native';
+import { Image,Pressable,ScrollView,StyleSheet,Text,View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { levels,descriptions,familyNames } from '@/domain/levels';
 import { useProgress,unlocked } from '@/stores/progress';
 import { Body,Heading,Icon,StarRow,styles } from '@/components/ui';
-import { colors,familyIcons,minTouch,radius,shadows,spacing,typography,worldGradients,worldNames,worldOf } from '@/theme';
+import { colors,familyIcons,minTouch,radius,shadows,spacing,typography,worldArt,worldGradients,worldNames,worldOf } from '@/theme';
 export default function Park(){const {records}=useProgress();
  return <ScrollView style={styles.screen} contentContainerStyle={styles.page}><Heading>12 thử thách</Heading><Body>Hoàn thành màn trước để mở màn kế tiếp.</Body>
   <View style={{marginTop:spacing.sm}}>{levels.map((l,i)=>{
@@ -16,11 +16,11 @@ export default function Park(){const {records}=useProgress();
     </View>
     <Pressable accessibilityRole="button" accessibilityLabel={`${l.name}. ${open?(rec?`${rec.stars} sao`:`Độ khó ${l.difficulty} trên 5`):'Chưa mở khóa'}`} accessibilityState={{disabled:!open}} disabled={!open} onPress={()=>router.push({pathname:'/ride/[id]',params:{id:l.id}})} style={({pressed})=>[s.cardWrap,pressed&&{opacity:.85}]}>
      <LinearGradient colors={open?g:['#23394A','#1A2D3A']} start={{x:0,y:0}} end={{x:1,y:1}} style={[s.card,shadows.card,!open&&{opacity:.7}]}>
-      <View style={s.top}><Text style={s.meta}>{String(i+1).padStart(2,'0')} • {familyNames[l.family]}</Text>{rec?<StarRow stars={rec.stars} size={18}/>:<View style={s.dots} accessibilityElementsHidden>{[1,2,3,4,5].map(d=><View key={d} style={[s.dot,d<=l.difficulty&&{backgroundColor:colors.gold}]}/>)}</View>}</View>
+      <View style={s.banner} collapsable={false}><Image source={worldArt[world]} resizeMode="cover" style={s.bannerImg} accessibilityIgnoresInvertColors/><LinearGradient colors={['#00000099','#00000000']} style={s.bannerImg}/><View style={[s.top,s.bannerRow]}><Text style={s.meta}>{String(i+1).padStart(2,'0')} • {familyNames[l.family]}</Text>{rec?<StarRow stars={rec.stars} size={18}/>:<View style={s.dots} accessibilityElementsHidden>{[1,2,3,4,5].map(d=><View key={d} style={[s.dot,d<=l.difficulty&&{backgroundColor:colors.gold}]}/>)}</View>}</View></View><View style={s.body}>
       <Text style={s.name}>{l.name}</Text>
       <Text style={s.desc}>{descriptions[l.id]}</Text>
       <View style={s.top}><Text style={s.meta}>{worldNames[world]} · {l.lengthM} m{rec?` · Kỷ lục ${rec.bestTime.toFixed(1)} s`:''}</Text>
-       <View style={s.chip}><Icon name={open?'play':'lock-closed'} size={14} color={colors.onAccent}/><Text style={s.chipText}>{open?'Trải nghiệm':'Chưa mở khóa'}</Text></View></View>
+       <View style={s.chip}><Icon name={open?'play':'lock-closed'} size={14} color={colors.onAccent}/><Text style={s.chipText}>{open?'Trải nghiệm':'Chưa mở khóa'}</Text></View></View></View>
      </LinearGradient>
     </Pressable>
    </View>})}</View>
@@ -32,7 +32,11 @@ const s=StyleSheet.create({
  node:{width:56,height:56,borderRadius:radius.pill,alignItems:'center',justifyContent:'center',borderWidth:3,borderColor:colors.bg},
  line:{flex:1,width:6,borderRadius:3,marginVertical:-2},
  cardWrap:{flex:1,minHeight:minTouch,marginBottom:spacing.lg},
- card:{borderRadius:radius.lg,padding:spacing.lg,gap:spacing.xs},
+ card:{borderRadius:radius.lg,overflow:'hidden'},
+ banner:{height:88,overflow:'hidden'},
+ bannerImg:{position:'absolute',top:0,left:0,right:0,height:88},
+ bannerRow:{padding:spacing.lg},
+ body:{padding:spacing.lg,gap:spacing.xs},
  top:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:spacing.sm},
  meta:{...typography.caption,color:'#FFFFFFE6',flexShrink:1},
  name:{...typography.heading,color:colors.text},
