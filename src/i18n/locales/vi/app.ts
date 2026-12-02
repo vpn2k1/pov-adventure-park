@@ -1,5 +1,6 @@
 import type base from '../en/app';
 export default {
+ 'update.title':'Có bản cập nhật mới','update.message':'Đã có phiên bản mới trên cửa hàng. Bạn có muốn cập nhật không?','update.confirm':'Cập nhật','update.later':'Để sau',
  'nav.park':'Công viên','nav.settings':'Cài đặt',
  'notfound.title':'Không tìm thấy màn hình','notfound.back':'Về công viên',
  'common.cancel':'Hủy','common.delete':'Xóa',

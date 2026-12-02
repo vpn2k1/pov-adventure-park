@@ -1,5 +1,6 @@
 import type base from '../en/app';
 export default {
+ 'update.title':'有新版本','update.message':'商店中有新版本，是否更新？','update.confirm':'更新','update.later':'稍后',
  'nav.park':'乐园','nav.settings':'设置',
  'notfound.title':'找不到该页面','notfound.back':'返回乐园',
  'common.cancel':'取消','common.delete':'删除',

@@ -1,5 +1,6 @@
 import type base from '../en/app';
 export default {
+ 'update.title':'アップデートがあります','update.message':'ストアに新しいバージョンがあります。アップデートしますか？','update.confirm':'アップデート','update.later':'あとで',
  'nav.park':'パーク','nav.settings':'設定',
  'notfound.title':'画面が見つかりません','notfound.back':'パークに戻る',
  'common.cancel':'キャンセル','common.delete':'削除',

@@ -12,6 +12,7 @@ import { migrateLegacy } from '@/stores/storage';
 import { palette } from '@/components/ui';
 import { fonts } from '@/theme';
 import { useT } from '@/i18n';
+import { useStoreUpdate } from '@/hooks/use-store-update';
 export default function Layout(){
  const [ready,setReady]=useState(false);
  const [fontsLoaded,fontError]=useFonts({[fonts.regular]:Baloo2_400Regular,[fonts.semi]:Baloo2_600SemiBold,[fonts.bold]:Baloo2_700Bold});
@@ -23,5 +24,6 @@ export default function Layout(){
 // Cần nằm trong QueryClientProvider vì useT đọc cài đặt ngôn ngữ.
 function AppStack(){
  const t=useT();
+ useStoreUpdate();
  return <><StatusBar style="light"/><Stack screenOptions={{headerStyle:{backgroundColor:palette.bg},headerTintColor:palette.text,headerTitleStyle:{fontFamily:fonts.bold,fontWeight:'700'},contentStyle:{backgroundColor:palette.bg}}}><Stack.Screen name="index" options={{headerShown:false}}/><Stack.Screen name="park" options={{title:t('nav.park')}}/><Stack.Screen name="settings" options={{title:t('nav.settings')}}/><Stack.Screen name="ride/[id]" options={{headerShown:false,gestureEnabled:false,animation:'none'}}/></Stack></>;
 }

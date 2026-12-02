@@ -67,4 +67,5 @@ const s=StyleSheet.create({
  stepBtn:{width:minTouch,height:minTouch,borderRadius:radius.md,backgroundColor:colors.panelHi,alignItems:'center',justifyContent:'center'},
  stepValue:{...typography.heading,color:colors.accent,minWidth:64,textAlign:'center'},
 });
-export const styles=StyleSheet.create({screen:{flex:1,backgroundColor:colors.bg},page:{padding:20,gap:16},heading:s.heading,body:s.body,panel:s.card});
+export const styles=StyleSheet.create({screen:{flex:1,backgroundColor:colors.bg},// Wide windows (tablet, unfolded foldable, split-screen resize): center a phone-width column; maxWidth reacts to resize without a hook.
+ page:{padding:20,gap:16,width:'100%',maxWidth:720,alignSelf:'center'},heading:s.heading,body:s.body,panel:s.card});

@@ -1,5 +1,6 @@
 // Chuỗi tiếng Anh (chuẩn khoá). Thêm khoá ở đây, các ngôn ngữ khác phải có đủ khoá tương ứng.
 export default {
+ 'update.title':'Update available','update.message':'A new version is available on the store. Would you like to update?','update.confirm':'Update','update.later':'Later',
  'nav.park':'Park','nav.settings':'Settings',
  'notfound.title':'Screen not found','notfound.back':'Back to the park',
  'common.cancel':'Cancel','common.delete':'Delete',

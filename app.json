@@ -12,7 +12,10 @@
     },
     "ios": {
       "bundleIdentifier": "vpn.digital.pov",
-      "supportsTablet": false
+      "supportsTablet": true,
+      "infoPlist": {
+        "LSApplicationQueriesSchemes": ["itms-apps"]
+      }
     },
     "plugins": [
       "expo-router",

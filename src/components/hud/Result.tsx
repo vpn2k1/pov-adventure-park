@@ -42,7 +42,7 @@ export function Result({finished,stars,time,peakKmh,balance,reason,routes,saveNo
 const s=StyleSheet.create({
  overlay:{position:'absolute',top:0,bottom:0,left:0,right:0,backgroundColor:colors.scrim},
  scroll:{flexGrow:1,justifyContent:'center',padding:spacing.xl},
- card:{gap:spacing.md,alignItems:'stretch',borderRadius:radius.xl,padding:spacing.xl},
+ card:{width:'100%',maxWidth:560,alignSelf:'center',gap:spacing.md,alignItems:'stretch',borderRadius:radius.xl,padding:spacing.xl},
  stars:{flexDirection:'row',alignItems:'flex-end',justifyContent:'center',gap:spacing.sm,minHeight:84},
  failRow:{flexDirection:'row',alignItems:'center',gap:spacing.sm},
  reason:{...typography.title,color:colors.text,flex:1},

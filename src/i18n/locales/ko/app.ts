@@ -1,5 +1,6 @@
 import type base from '../en/app';
 export default {
+ 'update.title':'업데이트 가능','update.message':'스토어에 새 버전이 있습니다. 업데이트할까요?','update.confirm':'업데이트','update.later':'나중에',
  'nav.park':'공원','nav.settings':'설정',
  'notfound.title':'화면을 찾을 수 없어요','notfound.back':'공원으로 돌아가기',
  'common.cancel':'취소','common.delete':'삭제',
