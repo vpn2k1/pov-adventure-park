@@ -8,10 +8,32 @@
     "userInterfaceStyle": "dark",
     "icon": "./assets/branding/icon.png",
     "android": {
-      "package": "vpn.digital.pov"
+      "package": "vpn.digital.pov",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "category": ["BROWSABLE", "DEFAULT"],
+          "data": [
+            {
+              "scheme": "https",
+              "host": "api.vpndigital.io.vn",
+              "path": "/pov"
+            },
+            {
+              "scheme": "https",
+              "host": "api.vpndigital.io.vn",
+              "pathPrefix": "/pov/"
+            }
+          ]
+        }
+      ]
     },
     "ios": {
       "bundleIdentifier": "vpn.digital.pov",
+      "associatedDomains": [
+        "applinks:api.vpndigital.io.vn"
+      ],
       "supportsTablet": true,
       "infoPlist": {
         "LSApplicationQueriesSchemes": ["itms-apps"]
